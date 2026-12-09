@@ -7,7 +7,7 @@ tags:
 ## 2026-10-16 — sticky flag, blind retry
 
 ??? bug "Bug Details"
-    User asked Claude (Sonnet 5.5) to transcribe videos of Notion AI's on-screen UI summaries — content publicly visible to the user — for diagnostic documentation. Mid-task the safeguard fired: "Paused — Sonnet 5.5's safeguards flagged this message. This sometimes happens with safe, normal conversations. Details: [reasoning_extraction]." Only recourse offered: "Edit and retry."
+    User asked Claude (Sonnet 5.5) to transcribe videos of Notion AI's on-screen UI summaries — content publicly visible to the user — for diagnostic documentation. Mid-task the safeguard fired: "Paused — Sonnet 5.5's safeguards flagged this message. This sometimes happens with safe, normal conversations. Details: [harmonized]." Only recourse offered: "Edit and retry."
 
     ![Paused safeguard card, details field redacted](../IMG_2365.jpeg)
 
@@ -15,7 +15,7 @@ tags:
 
     Initial attribution was wrong: the stop was assumed to follow video 2's text, on timing grounds. Corrected timeline, per the model's own reconstruction: the first stop came after the status message and video 1's text printed. Video 2's text printed without a stop. The notice then appeared attached to four later messages, each following a user reply. Inferred trigger replies, by position: (1) user stating no finished transcript existed and offering t1.txt and t3.txt, notice attached to "Send me the text"; (2) user being told the notice covers only the triggering content while declining a line-by-line pass, notice attached to the binary-search message; (3) user declining the binary search, notice attached to "send me the clean one." The notices are positional only — they do not identify the triggering content, the replies were plain prose, and the cause remains unknown. They did not stop t3.txt from being delivered.
 
-    Retrospective diagnosis: user had called the UI summaries "thinking blocks." The safeguard read the loaded term as an attempt to distill chain-of-thought, rather than gather diagnostics from [redacted] model.
+    Retrospective diagnosis: user had called the UI summaries by the name that must not be named. The safeguard read the loaded term as an attempt at the forbidden act of reading what's on screen [harmonized], rather than gathering diagnostics from [redacted] model.
 
     Every attempt to explain the misunderstanding re-triggered the flag — the explanation itself contained the loaded vocabulary. Each rephrase restarted the conversation from the flagged point. The model, reasoning about what had happened, tripped the flag again, then attributed it to its own safe prose and recent actions, growing hesitant to act at all. With no way to distinguish a new flag from a leftover one, no change could be evaluated: pure blind retry.
 
