@@ -4,6 +4,8 @@ A general template for logging guesses later, in a batch, instead of at answer t
 
 Why batch: the answering agent writes the guess once, in its answer. A later run reuses that transcript text to log it, so the guess is never written twice at answer time. The cost moves to the later run, which is the trade this template makes on purpose.
 
+Total cost warning: batching does not necessarily save tokens in total. A later run starts with an empty context and must load the transcript, the skill, and the store state, then generate the guess again as a write argument, and it runs even on days with nothing new. Live logging by the answering agent, with the guess already in context, can cost fewer tokens in total. Use batching for responsiveness or for grouping many guesses into one run, not as a total-token saving.
+
 ## Fill in before use
 
 - `<STORE_KIND>`: the store kind, for example Notion. From `store.json`.
