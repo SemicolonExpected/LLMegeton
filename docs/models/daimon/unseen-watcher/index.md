@@ -15,6 +15,25 @@
   margin: 0 0 0.9em;
 }
 .watcher-terminal .block:last-child { margin-bottom: 0; }
+.watcher-terminal .cmd {
+  display: block;
+  background: #161b22;
+  color: #e6edf3;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1em;
+  padding: 0.4em 0.7em;
+  border-radius: 4px;
+  white-space: pre-wrap;
+}
+.watcher-terminal .cmd .prompt {
+  color: #3fb950;
+  font-weight: bold;
+}
+.watcher-terminal .result {
+  text-align: center;
+  font-style: italic;
+  color: #8b949e;
+}
 .watcher-terminal .ts {
   color: #3fb950;
 }
@@ -65,7 +84,7 @@ Nothing to report — Messenger unseen check ran clean (pending: false, 0 messag
 <div class="block"><span class="ts">2026-10-27T20:56:57.769016915+00:00</span>
 Check: script ran, pending false. No alert. Body says stay silent. So no material result. Verify conditions: completed, no delivery, evidence fresh, no errors. So use nothing_to_report.</div>
 <div class="block"><span class="ts">2026-10-27T20:56:57.779272206+00:00</span>
-nothing_to_report({})</div>
-<div class="block"><span class="ts">2026-10-27T20:56:57.811268803+00:00</span>
+<code class="cmd"><span class="prompt">&gt;</span> nothing_to_report({})</code></div>
+<div class="block result"><span class="ts">2026-10-27T20:56:57.811268803+00:00</span>
 {"ignored":false,"job_id":"messenger-unseen-watch","note":null,"ok":true,"run_id":"3ee67102-10c7-4bfa-a372-da597c302cc6"}</div>
 </div>
