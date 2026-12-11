@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "skill_version": "1.0.0",
+  "skill_version": "1.0.1",
   "note": "Single source of field names for every table. Scripts read this file; SKILL.md and the adapters refer to it. 'origin' says where each field came from: 'spec N' = the user's SPECS.md section N; 'author's call' = added by Claude in the revision, pending the user's OK. 'store_name' is the column name as created in the store.",
   "store_manifest": {
     "title": "cross-agent-comparisons manifest",

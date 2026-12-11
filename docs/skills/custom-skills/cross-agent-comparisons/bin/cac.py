@@ -295,15 +295,16 @@ def push_one(adapter, schema_, store, entry_id, table_key, fields, on_sent=None)
             if on_sent:
                 on_sent(row_id)
             print(out.strip())
-            print(f"Sent {entry_id} -> row {row_id} (unverified). Fetch the row back, check title and properties, "
-                  f"then: cac.py mark-sent {entry_id} --row-id {row_id} --verified")
+            # Status only: no instruction in script output. Verification is
+            # SKILL.md rule 8, read from the skill, not issued by this script,
+            # so tool output never carries a follow-up command.
+            print(f"Sent {entry_id} -> row {row_id} (unverified).")
         else:
             outbox_append({"event": "unknown", "entry_id": entry_id, "error": out.strip()[:2000]})
             print(out.strip())
-            die(f"Outcome unknown for {entry_id}: the store may have applied it. Do not retry yet. "
-                f"Search the {table_key} table for Entry id = {entry_id}; if a row exists, "
-                f"'cac.py mark-sent {entry_id} --row-id <id>'; if you are sure none exists, "
-                f"'cac.py mark-failed {entry_id} --kind definite' and push again.")
+            # Status only, as above: no follow-up command in script output.
+            die(f"Outcome unknown for {entry_id}: the store may have applied it. "
+                f"Row id was not parsed from the create result. Error: {out.strip()[:500]}")
     else:
         tool = adapter.get("tools", {}).get("create", "<your store's create tool>")
         print(json.dumps({"entry_id": entry_id, "send_with": tool, "arguments": body}, indent=2, ensure_ascii=False))

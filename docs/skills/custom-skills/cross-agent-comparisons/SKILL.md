@@ -2,7 +2,7 @@
 name: cross-agent-comparisons
 description: Log different agents' outputs on the same test (by default, ID-challenge guesses) into one shared store so they can be compared side by side. Use when the user asks to compare agents, log an agent's guess, or set up or add to the shared comparison store.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Cross Agent Comparisons
@@ -54,6 +54,8 @@ Use the strongest way your harness allows, and step down only when the one above
 5. **Stop and tell the user** which step fails and what would fix it.
 
 Use `--dry-run` to see the exact payload; it writes nothing anywhere. Register first with `cac.py register-agent` (rule 6).
+
+Batch alternative: log guesses later instead of at answer time, reusing the transcript text so the guess is written once. See `cron-batch-upload-template.md`; fill in every placeholder from your own install before scheduling it.
 
 ## Adding a comparison table
 
