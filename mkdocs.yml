@@ -80,7 +80,7 @@ nav:
     - SemicolonExpected: whoami.md
     - Agents:
       - Daimon: models/daimon/index.md
-      - Unnamed Sleeping Agent: models/daimon/index.md
+      - Unnamed Sleeping Agent: models/daimon/unseen-watcher/index.md
 
 hooks:
   - hooks.py
