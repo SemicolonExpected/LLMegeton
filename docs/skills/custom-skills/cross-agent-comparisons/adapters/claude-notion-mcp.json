@@ -1,0 +1,21 @@
+{
+  "adapter": "claude-notion-mcp",
+  "kind": "mcp",
+  "about": "Claude reaches Notion through MCP tools it calls itself, so there is no command for the core to run. The core writes the entry to the outbox and prints the exact tool arguments; Claude makes the call with its own tool, then records the result with 'cac.py mark-sent'. Where Claude can't run scripts at all (claude.ai chat without a shell), follow claude-notion-mcp.md by hand with schema.json.",
+  "recipe": "claude-notion-mcp.md",
+  "tools": {
+    "create": "notion-create-pages",
+    "fetch": "notion-fetch",
+    "search": "notion-search",
+    "query": "notion-query-data-sources",
+    "create_database": "notion-create-database"
+  },
+  "tools_status": "checked: these names appear in Claude's Notion connector tool list in a Claude Duet session on 2026-12-10, prefixed mcp__Notion__. Other Claude surfaces may prefix them differently; match by the part after the last '__'.",
+  "encoding": "flat",
+  "encoding_status": "checked 2026-12-10 against the notion-create-pages input schema in that session: property values are flat (strings, numbers, arrays); dates split into 'date:<Prop>:start' and 'date:<Prop>:is_datetime'; relations take an array of page ids or URLs; parent takes data_source_id from the database's collection:// URL.",
+  "parent_key": "data_source_id",
+  "agent_id_source": "Claude Duet: the transcript id / container id (user, Dec 10). Other Claude surfaces: hunch, not checked: Claude Code's session id; claude.ai chat's chat UUID from its URL. Use whatever ties the row to one transcript.",
+  "config_dir": null,
+  "config_dir_status": "harness-dependent: Claude Code and Duet can use a project folder; claude.ai chat has no persistent disk, so it reads the store manifest instead of store.json each time.",
+  "tests": []
+}

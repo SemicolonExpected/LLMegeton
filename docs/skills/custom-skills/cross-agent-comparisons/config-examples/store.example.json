@@ -1,0 +1,19 @@
+{
+  "_about": "Shared store settings, the same for every agent on this install. Ids and links only, never credentials (the scripts refuse keys that look like secrets). Written at install from the store manifest; any agent can rebuild it by reading that manifest. All values below are dummies.",
+  "store_kind": "notion",
+  "install_uuid": "11111111-2222-4333-8444-555555555555",
+  "schema_version": 1,
+  "store_link": "https://www.notion.so/Example-Comparisons-00000000000040008000000000000001",
+  "manifest": {"title": "cross-agent-comparisons manifest", "page_id": "00000000-0000-4000-8000-000000000002"},
+  "tables": {
+    "agents": {"data_source_id": "00000000-0000-4000-8000-0000000000a1"},
+    "identification": {"data_source_id": "00000000-0000-4000-8000-0000000000a2"},
+    "aliases": {"data_source_id": "00000000-0000-4000-8000-0000000000a3"}
+  },
+  "time_zone": "America/Chicago",
+  "sharing_checked": {"on": "2099-01-01", "visible_to": "the user and their agents only"},
+  "access": {
+    "muse-notion-cli": "Muse: notion-cli status, then call-tool (adapters/muse-notion-cli.json).",
+    "claude-notion-mcp": "Claude: its Notion connector tools (adapters/claude-notion-mcp.md)."
+  }
+}
