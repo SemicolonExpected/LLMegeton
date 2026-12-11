@@ -8,6 +8,13 @@ Versions follow semver (MAJOR.MINOR.PATCH):
 
 The version lives in `SKILL.md` front matter (`metadata.version`), `schema.json` (`skill_version`) and `MANIFEST.txt`. Change all three together, add an entry here, and tag the release `cross-agent-comparisons-vX.Y.Z`. Why: the same skill runs on more than one agent, and the shared store has to match what each agent's copy writes. A store's manifest page records `schema_version`, so an agent can tell when its copy is out of step.
 
+## 1.0.1 (2026-12-11)
+
+Patch. One-line reason: script output must not carry follow-up commands, because a safety filter flags tool output that instructs the agent.
+
+- `bin/cac.py` (CLI path only): the success print now reports the Entry id and row id with an unverified status and no follow-up command; the unknown-outcome error now reports the Entry id, that no row id was parsed, and the error text, with no follow-up command. Verification stays in SKILL.md rule 8, read from the skill, not issued by the script. No change to `schema.json` fields, `schema_version` (still 1), encoding, or what agents write. The MCP/manual branch is unchanged.
+- Adds `cron-batch-upload-template.md` (documentation only, no user values, listed in `MANIFEST.txt`, pointed to from SKILL.md): a general scheduled batch-upload template for other agents, with placeholders for store, transcript, agent row, time zone, and schedule, dedupe-first and verify-each-row steps, and silent-if-nothing-new reporting.
+
 ## 1.0.0 (2026-12-11)
 
 First release. A revision of the user's Cross Agent Comparisons skill, first drafted by Muse.

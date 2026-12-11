@@ -1,11 +1,12 @@
 # Cross Agent Comparisons: package manifest
-# version 1.0.0 (semver; see CHANGELOG.md)
+# version 1.0.1 (semver; see CHANGELOG.md)
 # kind: doc | script | cmd (needed on PATH) | platform | generated (made at install, lives outside this folder) | dev (not published)
 # Publish only lines that aren't 'dev' or 'generated'. [design principles 21, 24]
 
 doc       SKILL.md
 doc       CHANGELOG.md
 doc       INSTALL.md
+doc       cron-batch-upload-template.md         # general scheduled batch-upload template; fill placeholders, no user values
 doc       SPECS.md                          # the user's spec; wins over everything else here
 doc       schema.json                       # tables and fields; scripts read names from here
 doc       SCHEMA.md                         # schema.json explained in words; schema.json wins [design principle 24]
