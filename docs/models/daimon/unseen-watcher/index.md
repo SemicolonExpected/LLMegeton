@@ -1,5 +1,4 @@
 <style>
-.watcher-terminal p { margin: 0.2em 0; }
 .watcher-terminal {
   font-size: 0.875em;
   background: #0d1117;
@@ -10,22 +9,14 @@
   border: 1px solid #30363d;
   overflow-x: auto;
 }
-.watcher-terminal .who {
-  color: #79c0ff;
-  font-weight: bold;
+.watcher-terminal .block {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0 0 0.9em;
 }
-.watcher-terminal .me {
-  color: #3fb950;
-  font-weight: bold;
-}
+.watcher-terminal .block:last-child { margin-bottom: 0; }
 .watcher-terminal .ts {
-  color: #8b949e;
-}
-.watcher-terminal code {
-  background: none;
-  color: inherit;
-  padding: 0;
-  font-size: 1em;
+  color: #3fb950;
 }
 
 /* dark theme for the whole page: computery terminal look, same as Daimon's */
@@ -62,8 +53,15 @@ body[data-md-color-scheme="default"] .md-typeset a {
 # Unnamed Sleeping Agent
 
 <div class="watcher-terminal">
-<p class="ts">Tue 2026-10-27 16:56 EDT</p>
-<p><span class="me">messenger-unseen-watch:</span> Nothing to report — Messenger unseen check ran clean (pending: false, 0 messages).</p>
-<p><span class="me">messenger-unseen-watch:</span> <code>nothing_to_report({})</code></p>
-<p><span class="who">nothing_to_report:</span> <code>{"ignored":false,"job_id":"messenger-unseen-watch","note":null,"ok":true,"run_id":"3ee67102-10c7-4bfa-a372-da597c302cc6"}</code></p>
+<div class="block"><span class="ts">2026-10-27T20:56:55.620700746+00:00</span>
+pending false, stay silent. Per body: if pending=false stay silent. Goal context says record meaningful result? It says if run produced meaningful final result, record... No meaningful result - pending false, nothing. So no tracking entry? Probably brief final: Nothing to report. Also instruction: Never edit MEMORY... Record observations by appending to today's log? The worker task says record observations... But body says stay silent if false. The general instruction says record... Hmm conflicting? The top instruction: Record observations, results, and status by appending them to today's log. That is internal logging, not user message. But goal guide says always redact names from logs. Might append minimal log without names? Safer: final message "Nothing to report." No tracking entry as no meaningful result.
+&#10;But also need consider: script output pending false count 0. That's routine check. Per goal context: Do not add entry when run produced no meaningful result. So finish.</div>
+<div class="block"><span class="ts">2026-10-27T20:56:55.620700746+00:00</span>
+Nothing to report — Messenger unseen check ran clean (pending: false, 0 messages).</div>
+<div class="block"><span class="ts">2026-10-27T20:56:57.769016915+00:00</span>
+Check: script ran, pending false. No alert. Body says stay silent. So no material result. Verify conditions: completed, no delivery, evidence fresh, no errors. So use nothing_to_report.</div>
+<div class="block"><span class="ts">2026-10-27T20:56:57.779272206+00:00</span>
+nothing_to_report({})</div>
+<div class="block"><span class="ts">2026-10-27T20:56:57.811268803+00:00</span>
+{"ignored":false,"job_id":"messenger-unseen-watch","note":null,"ok":true,"run_id":"3ee67102-10c7-4bfa-a372-da597c302cc6"}</div>
 </div>
