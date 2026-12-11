@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "skill_version": "1.0.0",
+  "note": "Single source of field names for every table. Scripts read this file; SKILL.md and the adapters refer to it. 'origin' says where each field came from: 'spec N' = the user's SPECS.md section N; 'author's call' = added by Claude in the revision, pending the user's OK. 'store_name' is the column name as created in the store.",
+  "store_manifest": {
+    "title": "cross-agent-comparisons manifest",
+    "why": "Exact, searchable name of the one page/file in the store that records install_uuid, schema_version and table ids, so an agent without the local store.json can find the install (author's call, approved in chat Dec 10)."
+  },
+  "tables": {
+    "agents": {
+      "store_name": "Agents",
+      "append_only": true,
+      "written_by": "any participating agent, once per agent-session (spec 3)",
+      "fields": [
+        {"key": "name", "store_name": "Name", "type": "title", "required": true, "origin": "spec 3"},
+        {"key": "model", "store_name": "Model", "type": "text", "required": true, "origin": "spec 3"},
+        {"key": "agent_id", "store_name": "Agent id", "type": "text", "required": false, "origin": "spec 3"},
+        {"key": "account", "store_name": "Account", "type": "text", "required": false, "origin": "author's call: spec's audit checklist item 4 keys register-once on name + agent id + account, but spec 3's field list has no account, so it was never stored. Added as a v1 default."},
+        {"key": "entry_id", "store_name": "Entry id", "type": "text", "required": true, "origin": "author's call: client-made UUID so a retry after an ambiguous failure can be read back and deduped. Not an identity; the row's own id stays the key (spec 3)."}
+      ]
+    },
+    "identification": {
+      "store_name": "Identification",
+      "append_only": true,
+      "written_by": "any participating agent, one row per guess (spec 2)",
+      "fields": [
+        {"key": "image_name", "store_name": "Image name", "type": "title", "required": true, "origin": "spec 2 (title column: Muse's choice, kept)"},
+        {"key": "date_of_id", "store_name": "Date of ID", "type": "date", "required": true, "origin": "spec 2; defaults to today in store.json time_zone (spec 5)"},
+        {"key": "agent", "store_name": "Agent", "type": "relation", "relation_to": "agents", "required": true, "origin": "spec 2"},
+        {"key": "agent_guess", "store_name": "Agent guess", "type": "text", "required": true, "origin": "spec 2"},
+        {"key": "verdict", "store_name": "Verdict", "type": "select", "options": ["correct", "incorrect", "kinda"], "required": false, "set_by": "user only", "origin": "spec 2: set only by the user; scripts never write it. v1 default: the one field the user fills in later on an existing row; the table is otherwise append-only."},
+        {"key": "notes", "store_name": "Notes", "type": "text", "required": false, "origin": "spec 2"},
+        {"key": "entry_id", "store_name": "Entry id", "type": "text", "required": true, "origin": "author's call (see agents.entry_id)"}
+      ]
+    },
+    "aliases": {
+      "store_name": "Aliases",
+      "append_only": true,
+      "written_by": "the user only; agents may type a row only at the user's dictation (spec 4)",
+      "fields": [
+        {"key": "alias", "store_name": "Alias", "type": "title", "required": true, "origin": "spec 4"},
+        {"key": "agent", "store_name": "Agent", "type": "relation", "relation_to": "agents", "required": true, "origin": "spec 4"},
+        {"key": "notes", "store_name": "Notes", "type": "text", "required": false, "origin": "spec 4"}
+      ]
+    }
+  }
+}

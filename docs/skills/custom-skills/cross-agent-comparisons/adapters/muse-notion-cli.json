@@ -1,0 +1,45 @@
+{
+  "adapter": "muse-notion-cli",
+  "kind": "cli",
+  "about": "Slots for Muse's harness. Every value here is Muse's own claim about its platform, copied from Muse's original skill; none of it was checked by the author (Claude has no access to Muse's harness). Confirm at install with the describe step and selftest.",
+  "cli": {
+    "candidates": ["$NOTION_CLI", "/opt/hatch/bin/notion-cli", "notion-cli"],
+    "why": "Order from Muse's MANIFEST note: $NOTION_CLI when set, else /opt/hatch/bin/notion-cli, else PATH. Muse's scripts skipped the PATH step; the core now does all three."
+  },
+  "status": {
+    "argv": ["status"],
+    "connected_regex": "(?<![A-Za-z_])connected(?![A-Za-z_])",
+    "not_connected_regex": "not_connected|reauthorization_required",
+    "why": "Preflight must see a positive 'connected', not just the absence of two error strings. The regex refuses 'not_connected', which contains 'connected'."
+  },
+  "authorize": {
+    "argv": ["authorize-url"],
+    "then": "Share the connect link with the user and wait. Create nothing until status shows connected."
+  },
+  "describe": {"argv": ["describe-tool", "--name", "{tool}"]},
+  "call": {"argv": ["call-tool", "--name", "{tool}", "--arguments-json", "{json}"]},
+  "tools": {
+    "create": "notion-create-pages",
+    "fetch": "notion-fetch",
+    "search": "notion-search",
+    "query": "notion-query-data-sources"
+  },
+  "tools_status": "create: named by Muse. fetch: named in Muse's scripts. search and query: hunch from the hosted Notion MCP's tool names; confirm with describe-tool before use.",
+  "encoding": "flat",
+  "encoding_status": "hunch. Muse drafted Notion REST API shapes ('api'); the hosted Notion MCP, as Claude's connector exposes it, takes flattened values ('flat'). If notion-cli proxies the hosted MCP, 'flat' is right. Run describe-tool --name notion-create-pages at install and set this to whichever the schema shows.",
+  "parent_key": "data_source_id",
+  "row_id_regex": "[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}",
+  "row_id_status": "hunch: the create result contains the new page id. The core treats a parsed id as unverified until the row is fetched back.",
+  "agent_id_source": "Muse's agent id: Muse calls it that too (user, Dec 10). Read it from Muse's own harness. Muse's draft used the chat UUID for this field when it was called session id; don't assume they are the same value.",
+  "config_dir": null,
+  "config_dir_status": "unknown for Muse: set CAC_CONFIG_DIR to a folder that survives between Muse chats. Not the skill folder (see INSTALL.md).",
+  "platform_files": ["skill.yaml (Muse's trigger metadata; not shipped in this revision, Muse keeps its own)"],
+  "tests": [
+    {"status_output": "connected", "connected": true},
+    {"status_output": "status: connected (workspace Example)", "connected": true},
+    {"status_output": "not_connected", "connected": false},
+    {"status_output": "error: reauthorization_required", "connected": false},
+    {"status_output": "", "connected": false},
+    {"status_output": "unknown state", "connected": false}
+  ]
+}

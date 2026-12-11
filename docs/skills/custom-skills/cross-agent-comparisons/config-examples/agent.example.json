@@ -1,0 +1,16 @@
+{
+  "_about": "Per-agent settings on one harness. One registration per agent-session (per chat). 'alias' is copied from the user's Aliases table, never invented. All values below are dummies.",
+  "adapter": "muse-notion-cli",
+  "time_zone": null,
+  "registrations": [
+    {
+      "name": "Example Agent - ID challenges chat",
+      "model": "Example Model",
+      "agent_id": "00000000-0000-4000-8000-000000000010",
+      "account": "example-account",
+      "alias": null,
+      "entry_id": "00000000-0000-4000-8000-000000000011",
+      "row_id": "00000000-0000-4000-8000-000000000012"
+    }
+  ]
+}

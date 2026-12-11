@@ -1,0 +1,30 @@
+# Cross Agent Comparisons: package manifest
+# version 1.0.0 (semver; see CHANGELOG.md)
+# kind: doc | script | cmd (needed on PATH) | platform | generated (made at install, lives outside this folder) | dev (not published)
+# Publish only lines that aren't 'dev' or 'generated'. [design principles 21, 24]
+
+doc       SKILL.md
+doc       CHANGELOG.md
+doc       INSTALL.md
+doc       SPECS.md                          # the user's spec; wins over everything else here
+doc       schema.json                       # tables and fields; scripts read names from here
+doc       SCHEMA.md                         # schema.json explained in words; schema.json wins [design principle 24]
+doc       adapters/README.md
+doc       adapters/muse-notion-cli.json
+doc       adapters/claude-notion-mcp.json
+doc       adapters/claude-notion-mcp.md
+script    bin/cac.py                        # python3, standard library only
+cmd       python3                           # 3.9+ (zoneinfo)
+cmd       notion-cli                        # Muse adapter only; tried at $NOTION_CLI, /opt/hatch/bin/notion-cli, then PATH
+platform  skill.yaml                        # Muse only; made by Muse's skill tooling
+generated <config>/store.json               # shared ids, time zone, access steps; no secrets
+generated <config>/agent.json               # this agent's registrations and adapter
+generated <config>/outbox.jsonl             # append-only write log
+dev       CHANGES.md                        # review notes for the user; not published
+doc       config-examples/store.example.json    # dummy values; INSTALL step 4.5 points here
+doc       config-examples/agent.example.json
+dev       tests/dry-run.sh                  # uses the user's test alias; not published
+dev       tests/fake-notion-cli.sh
+
+# <config> = $CAC_CONFIG_DIR, else $XDG_CONFIG_HOME/cross-agent-comparisons, else ~/.config/cross-agent-comparisons.
+# Muse's check-package.sh wasn't provided. 'cac.py selftest' plus INSTALL step 0.3 does that job here.
