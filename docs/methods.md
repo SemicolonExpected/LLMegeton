@@ -12,9 +12,8 @@ What the archive holds as files, copied as found.
     ??? info "filetree.py --help"
 
         ```text
-        usage: filetree.py [-h] [--static] [-o OUTPUT]
-                           [--collapse [COLLAPSE ...]] [--open [OPEN ...]]
-                           [--leaf] [--max-entries MAX_ENTRIES]
+        usage: filetree.py [-h] [--static] [-o OUTPUT] [--collapse [COLLAPSE ...]]
+                           [--open [OPEN ...]] [--leaf] [--max-entries MAX_ENTRIES]
                            [--max-depth MAX_DEPTH]
                            [root]
 
@@ -25,17 +24,16 @@ What the archive holds as files, copied as found.
 
         options:
           -h, --help            show this help message and exit
-          --static              write the tree as plain HTML so it shows
-                                without scripts (saved copies, previews)
+          --static              write the tree as plain HTML so it shows without
+                                scripts (saved copies, previews)
           -o, --output OUTPUT
           --collapse [COLLAPSE ...]
                                 extra folder names to collapse
-          --open [OPEN ...]     folder names to expand even if the built-in
-                                collapse or shallow lists would collapse them
-          --leaf                expand every folder to its leaves: ignore the
-                                built-in collapse and shallow lists, and
-                                ignore the max-depth and max-entries limits
-                                unless set explicitly
+          --open [OPEN ...]     folder names to expand even if the built-in collapse
+                                or shallow lists would collapse them
+          --leaf                expand every folder to its leaves: ignore the built-in
+                                collapse and shallow lists, and ignore the max-depth
+                                and max-entries limits unless set explicitly
           --max-entries MAX_ENTRIES
           --max-depth MAX_DEPTH
         ```
