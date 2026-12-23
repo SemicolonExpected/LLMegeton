@@ -145,6 +145,7 @@
 .cap-timeline { overflow-x: auto; margin: .2em 0 .4em; }
 .cap-timeline svg { display: block; max-width: none; font-family: var(--md-text-font-family, sans-serif); }
 .cap-timeline .cap-year { font-size: 12px; fill: var(--md-default-fg-color--light, #666); }
+.cap-timeline .cap-start { font-weight: 600; }
 .cap-timeline .cap-label { font-size: 11px; fill: var(--md-default-fg-color, #222); }
 .cap-key { display: flex; flex-wrap: wrap; gap: .4em 1.2em; font-size: .8em; margin: .4em 0 1.2em; }
 .cap-key .cap-dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .4em; vertical-align: -.05em; }

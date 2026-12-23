@@ -1,6 +1,6 @@
 {
  "note": "Which company let users of its consumer app use each feature with its agent, and when. One event per line; the build draws each capability's timeline and dated list from this file. Dates are first release to users, not demos.",
- "lanes": ["Artifacts and Projects", "Memory", "Live voice", "Seeing through the camera", "Assistant inside existing apps", "Computer use for developers", "Browser agent you can take over", "Remote GUI control", "Desktop work agent", "Personal assistant agent"],
+ "lanes": ["Live voice", "Seeing through the camera", "Remote GUI control", "Browser agent you can take over", "Computer use for developers", "Personal assistant agent", "Desktop work agent", "Assistant inside existing apps", "Memory", "Artifacts and Projects"],
  "events": [
   {"lane": "Artifacts and Projects", "company": "Anthropic", "label": "Artifacts", "date": "2024-06-20", "detail": "Artifacts, as a feature preview for Claude.ai users", "source": "https://www.anthropic.com/news/claude-3-5-sonnet", "source_name": "Anthropic"},
   {"lane": "Artifacts and Projects", "company": "Anthropic", "label": "Projects", "date": "2024-06-25", "detail": "Projects, for Pro and Team users", "source": "https://www.anthropic.com/news/projects", "source_name": "Anthropic"},

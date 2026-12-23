@@ -8,14 +8,6 @@ Each date marks when a company first let users of its consumer app use the featu
 
 <!-- CAPABILITY-KEY -->
 
-## Artifacts and Projects
-
-<!-- CAPABILITY lane="Artifacts and Projects" -->
-
-## Memory
-
-<!-- CAPABILITY lane="Memory" -->
-
 ## Live voice
 
 <!-- CAPABILITY lane="Live voice" -->
@@ -23,18 +15,6 @@ Each date marks when a company first let users of its consumer app use the featu
 ## Seeing through the camera
 
 <!-- CAPABILITY lane="Seeing through the camera" -->
-
-## Assistant inside existing apps
-
-<!-- CAPABILITY lane="Assistant inside existing apps" -->
-
-## Computer use for developers
-
-<!-- CAPABILITY lane="Computer use for developers" -->
-
-## Browser agent you can take over
-
-<!-- CAPABILITY lane="Browser agent you can take over" -->
 
 ## Remote GUI control
 
@@ -50,13 +30,33 @@ mkdir -p ~/Downloads/PDFs && mv ~/Downloads/*.pdf ~/Downloads/PDFs/
 
 You're welcome. You can buy me a coffee with the money you saved on tokens [here](https://ko-fi.com/semicolonexpected/?ref=llmegeton-cap). <sup>jk unless?</sup>
 
-## Desktop work agent
+## Browser agent you can take over
 
-<!-- CAPABILITY lane="Desktop work agent" -->
+<!-- CAPABILITY lane="Browser agent you can take over" -->
+
+## Computer use for developers
+
+<!-- CAPABILITY lane="Computer use for developers" -->
 
 ## Personal assistant agent
 
 <!-- CAPABILITY lane="Personal assistant agent" -->
+
+## Desktop work agent
+
+<!-- CAPABILITY lane="Desktop work agent" -->
+
+## Assistant inside existing apps
+
+<!-- CAPABILITY lane="Assistant inside existing apps" -->
+
+## Memory
+
+<!-- CAPABILITY lane="Memory" -->
+
+## Artifacts and Projects
+
+<!-- CAPABILITY lane="Artifacts and Projects" -->
 
 ## Language
 
