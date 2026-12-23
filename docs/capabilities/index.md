@@ -1,32 +1,62 @@
-# Capabilities
+# Capabilities Timelines
 
-What language models can actually do — and where they fall over. This is the honest map, not the marketing copy.
+Every few months, a company announces a feature as new. Often, another agent already gave it to users. This page tracks who got there first.
 
-!!! note "A note on dates"
-    Model capabilities move fast. Anything here dated more than ~6 months ago deserves a second look.
+Each date marks when a company first let users of its consumer app use the feature with its agent.
 
-## Who let users do what, and when
+*Consumer capabilities by company, dated to first release.*
 
-Which company first let ordinary users do each thing, and when it reached them (not when it was demoed). A lot of launch hype is for something another agent already let people do. Each dot links to its source. On a phone, scroll the chart sideways.
+<!-- CAPABILITY-KEY -->
 
-<!-- CAPABILITY-TIMELINE -->
+## Artifacts and Projects
 
-Three kinds of "agent that uses a computer" get mixed up, so they're kept apart here:
+<!-- CAPABILITY lane="Artifacts and Projects" -->
 
-- **Computer use through the API:** the model can drive a computer, but only developers can set it up.
-- **A cloud browser you can take over:** the agent browses in its own browser, and you can take control at any point.
-- **Remote GUI control:** the agent moves the mouse and types on your own computer.
+## Memory
 
-!!! quote "On remote GUI control"
-    Remote GUI control like Skydive is a bit silly, and only worth it for the rare things an agent can't do from a shell. Few tasks need it, and I'd like to keep using my own computer while the agent works, thanks. Asking people to lend an AI their spare RAM is one thing; handing it the mouse is another. Robots mostly don't need a GUI. It's an affordance for humans, who aren't built to do everything from a command line.
+<!-- CAPABILITY lane="Memory" -->
 
-    Also, while it's a cute demo, please don't use it to [move files around](https://www.zdnet.com/innovation/openai-skydive-computer-use-agent-hands-on/). Huge token waste. You can move every PDF from Downloads into a subfolder using:
+## Live voice
 
-    ```bash
-    mkdir -p ~/Downloads/PDFs && mv ~/Downloads/*.pdf ~/Downloads/PDFs/
-    ```
+<!-- CAPABILITY lane="Live voice" -->
 
-    You're welcome. You can buy me a coffee with the money you saved on tokens [here](https://ko-fi.com/semicolonexpected/?ref=llmegeton-cap). <sup>jk unless?</sup>
+## Seeing through the camera
+
+<!-- CAPABILITY lane="Seeing through the camera" -->
+
+## Assistant inside existing apps
+
+<!-- CAPABILITY lane="Assistant inside existing apps" -->
+
+## Computer use for developers
+
+<!-- CAPABILITY lane="Computer use for developers" -->
+
+## Browser agent you can take over
+
+<!-- CAPABILITY lane="Browser agent you can take over" -->
+
+## Remote GUI control
+
+<!-- CAPABILITY lane="Remote GUI control" -->
+
+Remote GUI control like Skydive is a bit silly, and only worth it for the rare things an agent can't do from a shell. Few tasks need it, and I'd like to keep using my own computer while the agent works, thanks. Asking people to lend an AI their spare RAM is one thing; handing it the mouse is another. Robots mostly don't need a GUI. It's an affordance for humans, who aren't built to do everything from a command line.
+
+Also, while it's a cute demo, please don't use it to [move files around](https://www.zdnet.com/innovation/openai-skydive-computer-use-agent-hands-on/). Huge token waste. You can move every PDF from Downloads into a subfolder using:
+
+```bash
+mkdir -p ~/Downloads/PDFs && mv ~/Downloads/*.pdf ~/Downloads/PDFs/
+```
+
+You're welcome. You can buy me a coffee with the money you saved on tokens [here](https://ko-fi.com/semicolonexpected/?ref=llmegeton-cap). <sup>jk unless?</sup>
+
+## Desktop work agent
+
+<!-- CAPABILITY lane="Desktop work agent" -->
+
+## Personal assistant agent
+
+<!-- CAPABILITY lane="Personal assistant agent" -->
 
 ## Language
 
