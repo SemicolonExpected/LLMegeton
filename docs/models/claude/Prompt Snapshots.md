@@ -4,6 +4,8 @@ Copies of the system prompt and the append file from Claude sessions, kept to co
 
 Each date opens to that snapshot's sections, in the order the prompt has them, titled with the prompt's own tag (or its heading, for parts with no tag). Joined in order, the sections give back the raw file byte for byte. Sections numbered A00 onward come from the append file.
 
+<!-- snapshots:start -->
+
 ## Opus
 
 ### 5.6
@@ -2891,12 +2893,12 @@ Each date opens to that snapshot's sections, in the order the prompt has them, t
 
 ### 5.5
 
-??? info "22 December 2026"
+??? info "27 November 2026"
 
     - **Model:** Claude Opus 5.5 (the prompt text says Claude Opus 5.5)
-    - **Taken:** 22 December 2026, from the Misc project
-    - **Context:** One file: the Claude Code on the Agent SDK prompt with its appended parts. Its search-date line gives the current date as Friday, November 27, 2026.
-    - **System prompt:** [system-prompt.opus-5-5.20261222.misc.txt](prompts/prompts/system-prompt.opus-5-5.20261222.misc.txt), 123927 bytes, sha256 `d0f7806c50ca7c68081ca67b736e8786e54e3387a08db369f3ab16b603003c1d`
+    - **Taken:** 27 November 2026, from the Misc project (dated by the prompt's own date lines; the file was uploaded on 22 December 2026)
+    - **Context:** One file: the Claude Code on the Agent SDK prompt with its appended parts.
+    - **System prompt:** [system-prompt.opus-5-5.20261127.misc.txt](prompts/prompts/system-prompt.opus-5-5.20261127.misc.txt), 123927 bytes, sha256 `d0f7806c50ca7c68081ca67b736e8786e54e3387a08db369f3ab16b603003c1d`
 
     ??? info "00. &lt;claude\_behavior&gt;"
 

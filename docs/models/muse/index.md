@@ -62,6 +62,8 @@ This is not a secret file. As per the system prompt itself, a copy exists at `~/
 
 ——
 
+<!-- prompt:start -->
+
 ??? info "21 October 2026"
 
     ??? info "00. ## Who You Are"

@@ -62,7 +62,6 @@ nav:
     - Models: models/index.md
     - Claude:
       - Claude: models/claude/Sonnet-5.5/index.md
-      - Claude Code: models/claude/Claude-Code/index.md
       - Claude Science: models/claude/claude-tips/index.md
       - Bug Zoo: models/claude/bug-zoo/index.md
       - System Prompts: models/claude/prompts/index.md
