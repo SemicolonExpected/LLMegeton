@@ -83,3 +83,4 @@ nav:
 
 hooks:
   - hooks.py
+  - prompt_hooks.py

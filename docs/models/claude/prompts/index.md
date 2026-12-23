@@ -1,6 +1,6 @@
 # System Prompts
 
-Every agent's system prompts on one page. We are adding these as we get them. Each snapshot date opens to that prompt's sections. The [raw files](prompts/index.md) page lists what each Claude prompt file is.
+Every agent's system prompts on one page. We are adding these as we get them. Each snapshot date opens to that prompt's sections. The [raw files](../../../assets/prompts/index.md) page lists every raw prompt file.
 
 # Claude
 
@@ -20,7 +20,7 @@ Agent types: claude, claude-code-guide, Explore, general-purpose, Plan, statusli
 
 ??? note "Full Prompt Reconstructed"
     {%
-      include-markdown "./prompts/full-system-prompt-reconstructed_md.md"
+      include-markdown "../../../assets/prompts/claude/claude-code/full-system-prompt-reconstructed.txt"
     rewrite-relative-urls=false
     %}
 
