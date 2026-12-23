@@ -1,0 +1,17 @@
+# Checks for the prompt manifest. Install once with: pip install pre-commit && pre-commit install
+repos:
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 0.40.0
+    hooks:
+      - id: check-jsonschema
+        name: prompts.json matches its schema
+        files: ^docs/assets/prompts/prompts\.json$
+        args: ["--schemafile", "schemas/prompts.schema.json"]
+  - repo: local
+    hooks:
+      - id: check-prompts
+        name: prompts.json ranges, checksums and section hashes
+        entry: python3 scripts/check_prompts.py
+        language: system
+        files: ^(docs/assets/prompts/|prompt_manifest\.py$|scripts/check_prompts\.py$)
+        pass_filenames: false

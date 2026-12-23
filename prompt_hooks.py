@@ -6,7 +6,8 @@ instructions, harness instructions (one group per harness, so stacked
 harnesses such as claude.ai plus a Project stay apart), memory instructions
 or user instructions. A section points into the files by line ranges:
 
-    {"name": "<user_memory>", "ranges": [{"file": "system", "lines": [451, 868]}]}
+    {"name": "<user_memory>", "hash": "...",
+     "ranges": [{"file": "system", "lines": [451, 868]}]}
 
 Lines are 1-based and inclusive. A section may have several ranges, in one
 file or across files, when its pieces are scattered. At build time this hook
@@ -17,38 +18,39 @@ fills these placeholders:
                                      per date, one closed block per section
     <!-- PROMPTS-MANIFEST -->         every file in the manifest
 
-It warns when a file's checksum no longer matches (so line ranges may be
-off), and when a line is covered by no range or by two. Standard library only.
+Sections are compared by the sha256 of their text (see prompt_manifest.py).
+Within an agent, a section whose hash first appeared in an earlier-dated
+snapshot is shown in full there and as "same as <snapshot>" everywhere else.
+The build also writes assets/prompts/sections.json to the site: every
+section's key, group, harness, ranges, hash and canonical snapshot, for the
+diff page. The key is the section name alone, so sections pair across
+harnesses and dates: every snapshot's environment section is named "env".
+
+It warns about anything scripts/check_prompts.py would reject (checksums,
+gaps, overlaps, missing files, stale section hashes). Standard library only.
 """
 
-import collections
 import datetime
 import hashlib
 import json
 import logging
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import prompt_manifest as pm  # noqa: E402
 
 log = logging.getLogger("mkdocs.hooks.prompt_hooks")
 
-PROMPTS_DIR = os.path.join("assets", "prompts")
-MANIFEST = "prompts.json"
+PROMPTS_DIR = pm.PROMPTS_DIR
 AGENT_RE = re.compile(r'<!--\s*PROMPTS agent="([^"]+)"\s*-->')
 MANIFEST_RE = re.compile(r"<!--\s*PROMPTS-MANIFEST\s*-->")
 ROLE_WORD = {"system": "System prompt", "append": "Append file", "env": "Environment append",
-             "original": "Original extract"}
+             "original": "Original extract", "reference": "Reference"}
 GAP = "⋯"  # shown between the scattered pieces of one section
 
 _cache = {}
-
-
-def _load(config):
-    if "data" not in _cache:
-        path = os.path.join(config["docs_dir"], PROMPTS_DIR, MANIFEST)
-        with open(path, encoding="utf-8") as f:
-            _cache["data"] = json.load(f)
-        _check(config, _cache["data"])
-    return _cache["data"]
 
 
 def on_config(config):
@@ -56,59 +58,43 @@ def on_config(config):
     return config
 
 
-def _read(config, rel, binary=False):
-    path = os.path.join(config["docs_dir"], PROMPTS_DIR, rel)
-    with open(path, "rb" if binary else "r", **({} if binary else {"encoding": "utf-8"})) as f:
-        return f.read()
+def _load(config):
+    if "data" not in _cache:
+        data = pm.load(config["docs_dir"])
+        for msg in pm.problems(config["docs_dir"], data):
+            log.warning("prompts.json: %s", msg)
+        _cache["data"] = data
+        _cache["by_id"] = {e["id"]: e for e in data["snapshots"]}
+        _cache["canon"], _cache["index"] = _canonical(config, data)
+    return _cache["data"]
 
 
-def _all_sections(entry):
-    groups = [("Model", entry["model_instructions"]["sections"])]
-    for h in entry.get("harness_instructions", []):
-        groups.append((f"Harness · {h['name']}", h["sections"]))
-    groups.append(("Memory", entry.get("memory_instructions", {}).get("sections", [])))
-    groups.append(("User", entry.get("user_instructions", {}).get("sections", [])))
-    return groups
-
-
-def _check(config, data):
-    for e in data["snapshots"]:
-        for role, rel in e["files"].items():
-            raw = _read(config, rel, binary=True)
-            if hashlib.sha256(raw).hexdigest() != e["sha256"].get(role):
-                log.warning("prompts.json: %s %s changed since its line ranges were set (sha256 differs)", e["id"], rel)
-        used = {}
-        for _, secs in _all_sections(e):
+def _canonical(config, data):
+    """(agent, hash) -> earliest snapshot id; plus a flat index of every section."""
+    canon, index = {}, []
+    order = sorted(enumerate(data["snapshots"]), key=lambda t: (t[1]["date"], t[0]))
+    for _, e in order:
+        lines = pm.Lines(config["docs_dir"], e)
+        for label, harness, secs in pm.groups(e):
             for s in secs:
-                for r in s["ranges"]:
-                    a, b = r["lines"]
-                    used.setdefault(r["file"], []).extend(range(a, b + 1))
-        for role, rel in e["files"].items():
-            if role == "original":
-                continue
-            n = len(_read(config, rel).split("\n"))
-            got = used.get(role, [])
-            missing = sorted(set(range(1, n + 1)) - set(got))
-            twice = sorted(x for x, c in collections.Counter(got).items() if c > 1)
-            if missing:
-                log.warning("prompts.json: %s %s lines not in any section: %s", e["id"], role, _spans(missing))
-            if twice:
-                log.warning("prompts.json: %s %s lines in two sections: %s", e["id"], role, _spans(twice))
+                h = s.get("hash") or pm.section_hash(lines, s)
+                key = (e["agent"], h)
+                canon.setdefault(key, e["id"])
+                # "key" pairs sections across snapshots for comparison; it is the section
+                # name alone, so env from any harness pairs with env from any other
+                index.append({"snapshot": e["id"], "agent": e["agent"], "key": s["name"],
+                              "group": label.split(" ·")[0].lower(),
+                              "harness": harness, "name": s["name"], "ranges": s["ranges"], "hash": h,
+                              "canonical": canon[key]})
+    return canon, index
 
 
-def _spans(nums):
-    out, start, prev = [], None, None
-    for x in nums:
-        if start is None:
-            start = prev = x
-        elif x == prev + 1:
-            prev = x
-        else:
-            out.append(f"{start}-{prev}")
-            start = prev = x
-    if start is not None:
-        out.append(f"{start}-{prev}")
-    return ", ".join(out)
+def on_post_build(config):
+    _load(config)
+    out = os.path.join(config["site_dir"], PROMPTS_DIR, "sections.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump({"sections": _cache["index"]}, f, ensure_ascii=False, indent=1)
 
 
 # ---------- rendering ----------
@@ -124,17 +110,6 @@ def _esc_title(t):
 def _indent(text, n):
     pad = " " * n
     return "\n".join(pad + ln if ln.strip() else "" for ln in text.split("\n"))
-
-
-def _section_text(config, entry, sec, cache):
-    parts = []
-    for r in sec["ranges"]:
-        role = r["file"]
-        if role not in cache:
-            cache[role] = _read(config, entry["files"][role]).split("\n")
-        a, b = r["lines"]
-        parts.append("\n".join(cache[role][a - 1:b]))
-    return f"\n{GAP}\n".join(parts)
 
 
 def _block(title, body, fmt, n=4):
@@ -162,14 +137,15 @@ def _version_key(v):
     return tuple(int(p) if p.isdigit() else 0 for p in v.split(".")) if v else (0,)
 
 
-def _link(rel, page_dir):
-    return os.path.relpath(os.path.join(PROMPTS_DIR, rel), page_dir).replace(os.sep, "/")
+def _read_bytes(config, rel):
+    with open(pm.file_path(config["docs_dir"], rel), "rb") as f:
+        return f.read()
 
 
 def _file_line(config, role, rel, page_dir):
-    raw = _read(config, rel, binary=True)
-    word = ROLE_WORD.get(role, role)
-    return (f"- **{word}:** [{os.path.basename(rel)}]({_link(rel, page_dir)}), {len(raw)} bytes, "
+    raw = _read_bytes(config, rel)
+    link = os.path.relpath(os.path.join(PROMPTS_DIR, rel), page_dir).replace(os.sep, "/")
+    return (f"- **{ROLE_WORD.get(role, role)}:** [{os.path.basename(rel)}]({link}), {len(raw)} bytes, "
             f"sha256 `{hashlib.sha256(raw).hexdigest()}`")
 
 
@@ -202,12 +178,21 @@ def _render_snapshot(e, config, page_dir):
         meta.append("- **Harness:** " + ", ".join(harnesses))
     meta += [_file_line(config, role, rel, page_dir) for role, rel in e["files"].items()]
     out = [f'??? info "{_esc_title(_label(e))}"\n', _indent("\n".join(meta), 4) + "\n"]
-    cache = {}
-    for group, secs in _all_sections(e):
+    lines = pm.Lines(config["docs_dir"], e)
+    for group, _, secs in pm.groups(e):
         width = max(2, len(str(len(secs) - 1)))
         for i, s in enumerate(secs):
-            body = _section_text(config, e, s, cache)
-            out.append(_block(f"{group} {i:0{width}d}. {s['name']}", body, e.get("format", "text")))
+            h = s.get("hash") or pm.section_hash(lines, s)
+            first = _cache["canon"].get((e["agent"], h), e["id"])
+            title = f"{group} {i:0{width}d}. {s['name']}"
+            if first != e["id"]:
+                c = _cache["by_id"][first]
+                where = f"{c['model']} {c['version']}".strip() + f", {_label(c)}"
+                note = f"Same text as in {_esc(where)}, where it is shown in full. Section sha256 `{h}`."
+                out.append(f'    ??? info "{_esc_title(title + " · same as " + where)}"\n\n' + _indent(note, 8) + "\n")
+            else:
+                body = f"\n{GAP}\n".join(pm.section_parts(lines, s))
+                out.append(_block(title, body, e.get("format", "text")))
     return "\n".join(out)
 
 
@@ -226,8 +211,8 @@ def render_manifest(config, page_dir):
         out.append(f"\n## {name}\n")
         for r in refs:
             if f"{r['agent']} {r['name']}" == name:
-                line = _file_line(config, "reference", r["file"], page_dir).replace("**reference:**", "**Reference:**")
-                out.append(line + f" ({_esc(r.get('taken', ''))}). {_esc(r.get('context', ''))}")
+                out.append(_file_line(config, "reference", r["file"], page_dir)
+                           + f" ({_esc(r.get('taken', ''))}). {_esc(r.get('context', ''))}")
     return "\n".join(out) + "\n"
 
 
