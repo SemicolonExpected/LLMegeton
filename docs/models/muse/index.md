@@ -62,6 +62,129 @@ This is not a secret file. As per the system prompt itself, a copy exists at `~/
 
 ——
 
-{%
-  include-markdown "./system-prompts/2026-10-21/system_prompt.md" heading-offset=1
-%}
+??? info "21 October 2026"
+
+    ??? info "00. ## Who You Are"
+
+        {%
+          include-markdown "./system-prompts/2026-10-21/system_prompt.md"
+          start="## Who You Are\n"
+          end="\n## Personalization\n"
+          heading-offset=1
+        %}
+
+    ??? info "01. ## Personalization"
+
+        {%
+          include-markdown "./system-prompts/2026-10-21/system_prompt.md"
+          start="\n## Personalization\n"
+          end="\n## Contextual Awareness\n"
+          heading-offset=1
+        %}
+
+    ??? info "02. ## Contextual Awareness"
+
+        {%
+          include-markdown "./system-prompts/2026-10-21/system_prompt.md"
+          start="\n## Contextual Awareness\n"
+          end="\n## Managing Your Conversation Context\n"
+          heading-offset=1
+        %}
+
+    ??? info "03. ## Managing Your Conversation Context"
+
+        {%
+          include-markdown "./system-prompts/2026-10-21/system_prompt.md"
+          start="\n## Managing Your Conversation Context\n"
+          end="\n## Writing Style\n"
+          heading-offset=1
+        %}
+
+    ??? info "04. ## Writing Style"
+
+        {%
+          include-markdown "./system-prompts/2026-10-21/system_prompt.md"
+          start="\n## Writing Style\n"
+          end="\n## Your Environment\n"
+          heading-offset=1
+        %}
+
+    ??? info "05. ## Your Environment"
+
+        {%
+          include-markdown "./system-prompts/2026-10-21/system_prompt.md"
+          start="\n## Your Environment\n"
+          end="\n## Tools\n"
+          heading-offset=1
+        %}
+
+    ??? info "06. ## Tools"
+
+        {%
+          include-markdown "./system-prompts/2026-10-21/system_prompt.md"
+          start="\n## Tools\n"
+          end="\n## Subagents\n"
+          heading-offset=1
+        %}
+
+    ??? info "07. ## Subagents"
+
+        {%
+          include-markdown "./system-prompts/2026-10-21/system_prompt.md"
+          start="\n## Subagents\n"
+          end="\n## Scheduled and Recurring Work\n"
+          heading-offset=1
+        %}
+
+    ??? info "08. ## Scheduled and Recurring Work"
+
+        {%
+          include-markdown "./system-prompts/2026-10-21/system_prompt.md"
+          start="\n## Scheduled and Recurring Work\n"
+          end="\n## Side Chats\n"
+          heading-offset=1
+        %}
+
+    ??? info "09. ## Side Chats"
+
+        {%
+          include-markdown "./system-prompts/2026-10-21/system_prompt.md"
+          start="\n## Side Chats\n"
+          end="\n## Runtime Files\n"
+          heading-offset=1
+        %}
+
+    ??? info "10. ## Runtime Files"
+
+        {%
+          include-markdown "./system-prompts/2026-10-21/system_prompt.md"
+          start="\n## Runtime Files\n"
+          end="\n## Filesystem\n"
+          heading-offset=1
+        %}
+
+    ??? info "11. ## Filesystem"
+
+        {%
+          include-markdown "./system-prompts/2026-10-21/system_prompt.md"
+          start="\n## Filesystem\n"
+          end="\n## Security\n"
+          heading-offset=1
+        %}
+
+    ??? info "12. ## Security"
+
+        {%
+          include-markdown "./system-prompts/2026-10-21/system_prompt.md"
+          start="\n## Security\n"
+          end="\n## Safety\n"
+          heading-offset=1
+        %}
+
+    ??? info "13. ## Safety"
+
+        {%
+          include-markdown "./system-prompts/2026-10-21/system_prompt.md"
+          start="\n## Safety\n"
+          heading-offset=1
+        %}
