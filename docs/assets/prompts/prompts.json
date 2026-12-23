@@ -1594,17 +1594,17 @@
    }
   },
   {
-   "id": "sonnet-5.5@2026-12-23",
+   "id": "sonnet-5.6@2026-12-23",
    "agent": "Claude",
    "model": "Sonnet",
-   "version": "5.5",
+   "version": "5.6",
    "date": "2026-12-23",
    "note": "No project",
    "taken": "23 Dec 2026",
    "context": "claude.ai chat, no project. One file: the system prompt with its appended parts. Its env and memory blocks are byte-identical to the 22 Dec Opus 5.6 ones.",
    "format": "text",
    "files": {
-    "system": "claude/sonnet/5.5/2026-12-23.noproject.system.txt"
+    "system": "claude/sonnet/5.6/2026-12-23.noproject.system.txt"
    },
    "sha256": {
     "system": "1b77285f96888d86ae94ba73ad74d2893958846774ca969aadee72285e136e91"

@@ -5,6 +5,29 @@ What language models can actually do — and where they fall over. This is the h
 !!! note "A note on dates"
     Model capabilities move fast. Anything here dated more than ~6 months ago deserves a second look.
 
+## Who let users do what, and when
+
+Which company first let ordinary users do each thing, and when it reached them (not when it was demoed). A lot of launch hype is for something another agent already let people do. Each dot links to its source. On a phone, scroll the chart sideways.
+
+<!-- CAPABILITY-TIMELINE -->
+
+Three kinds of "agent that uses a computer" get mixed up, so they're kept apart here:
+
+- **Computer use through the API:** the model can drive a computer, but only developers can set it up.
+- **A cloud browser you can take over:** the agent browses in its own browser, and you can take control at any point.
+- **Remote GUI control:** the agent moves the mouse and types on your own computer.
+
+!!! quote "On remote GUI control"
+    Remote GUI control like Skydive is a bit silly, and only worth it for the rare things an agent can't do from a shell. Few tasks need it, and I'd like to keep using my own computer while the agent works, thanks. Asking people to lend an AI their spare RAM is one thing; handing it the mouse is another. Robots mostly don't need a GUI. It's an affordance for humans, who aren't built to do everything from a command line.
+
+    Also, while it's a cute demo, please don't use it to [move files around](https://www.zdnet.com/innovation/openai-skydive-computer-use-agent-hands-on/). Huge token waste. You can move every PDF from Downloads into a subfolder using:
+
+    ```bash
+    mkdir -p ~/Downloads/PDFs && mv ~/Downloads/*.pdf ~/Downloads/PDFs/
+    ```
+
+    You're welcome. You can buy me a coffee with the money you saved on tokens [here](https://ko-fi.com/semicolonexpected/?ref=llmegeton-cap). <sup>jk unless?</sup>
+
 ## Language
 
 The home turf: generating, summarizing, translating, rewriting, and answering questions in natural language. Fluency is essentially solved; factuality is not. A model can write a beautiful paragraph that is completely wrong, with total confidence.

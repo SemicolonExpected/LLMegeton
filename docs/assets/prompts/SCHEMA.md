@@ -12,7 +12,7 @@ Claude captures come only from the site owner's own copies. Outside uploads of C
 2. Add an entry to `snapshots` with the metadata fields below and `files`. Leave out `id`, `sha256` and the section groups.
 3. Run the helper. It fills in the id if missing, the checksums, the sections and their hashes, then prints every section for review:
 
-        python3 scripts/draft_manifest.py sonnet-5.5@2026-12-23 --env-harness "claude.ai chat"
+        python3 scripts/draft_manifest.py sonnet-5.6@2026-12-23 --env-harness "claude.ai chat"
 
 4. Read the printed sections. Check that each one is filed under the right group and that no section swallowed its neighbour.
 5. Commit. The pre-commit hook fixes spellings and re-runs every check (see [Checks](#checks)).
@@ -78,10 +78,10 @@ A new entry before the helper runs, using the 23 Dec Sonnet's details. The date 
 
 ```json
 {
- "agent": "Claude", "model": "Sonnet", "version": "5.5", "date": "23 Dec 2026", "note": "No project",
+ "agent": "Claude", "model": "Sonnet", "version": "5.6", "date": "23 Dec 2026", "note": "No project",
  "taken": "23 Dec 2026",
  "context": "claude.ai chat, no project. One file: the system prompt with its appended parts.",
- "files": {"system": "claude/sonnet/5.5/2026-12-23.noproject.system.txt"}
+ "files": {"system": "claude/sonnet/5.6/2026-12-23.noproject.system.txt"}
 }
 ```
 

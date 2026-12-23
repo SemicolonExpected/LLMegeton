@@ -94,7 +94,11 @@ def on_post_build(config):
     out = os.path.join(config["site_dir"], PROMPTS_DIR, "sections.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
-        json.dump({"sections": _cache["index"]}, f, ensure_ascii=False, indent=1)
+        snaps = [{"id": e["id"], "agent": e["agent"], "model": e["model"], "version": e["version"],
+                  "date": e["date"], "label": " ".join(x for x in (e["model"], e["version"]) if x) + " · " + _label(e),
+                  "harness": pm.harness_label(_main_harness(e)) if _main_harness(e) else None,
+                  "files": e["files"]} for e in _cache["data"]["snapshots"]]
+        json.dump({"snapshots": snaps, "sections": _cache["index"]}, f, ensure_ascii=False, indent=1)
 
 
 # ---------- rendering ----------
@@ -149,25 +153,34 @@ def _file_line(config, role, rel, page_dir):
             f"sha256 `{hashlib.sha256(raw).hexdigest()}`")
 
 
+def _main_harness(e):
+    """The most specific harness of a snapshot: the last harness group it has."""
+    names = [h["name"] for h in e.get("harness_instructions", [])]
+    return names[-1] if names else None
+
+
 def render_agent(agent, config, page_dir):
+    """One list per agent. Where snapshots name a harness, one tab per harness
+    (claude.ai chat, claude.ai Project, Claude Code on the web), since every
+    model gets the same base prompt and the harness is what differs."""
     entries = [e for e in _load(config)["snapshots"] if e["agent"] == agent]
-    models = []
-    for e in entries:
-        if e["model"] not in models:
-            models.append(e["model"])
+    newest = lambda es: sorted(es, key=lambda x: (x["date"], _version_key(x["version"])), reverse=True)
+    harnesses = [h for h in pm.HARNESSES if any(_main_harness(e) == h for e in entries)]
+    loose = [e for e in entries if _main_harness(e) is None]
+    if not harnesses:
+        return "\n".join(_render_snapshot(e, config, page_dir, with_model=True) for e in newest(entries))
     out = []
-    for model in models:
-        out.append(f"## {model}\n")
-        mine = [e for e in entries if e["model"] == model]
-        for version in sorted({e["version"] for e in mine}, key=_version_key, reverse=True):
-            if version:
-                out.append(f"### {version}\n")
-            for e in sorted((x for x in mine if x["version"] == version), key=lambda x: x["date"], reverse=True):
-                out.append(_render_snapshot(e, config, page_dir))
+    for h in harnesses:
+        mine = newest(e for e in entries if _main_harness(e) == h)
+        body = "\n".join(_render_snapshot(e, config, page_dir, with_model=True) for e in mine)
+        out.append(f'=== "{pm.harness_label(h)}"\n\n' + _indent(body, 4) + "\n")
+    if loose:
+        body = "\n".join(_render_snapshot(e, config, page_dir, with_model=True) for e in newest(loose))
+        out.append('=== "No harness named"\n\n' + _indent(body, 4) + "\n")
     return "\n".join(out)
 
 
-def _render_snapshot(e, config, page_dir):
+def _render_snapshot(e, config, page_dir, with_model=False):
     meta = []
     if e.get("taken"):
         meta.append(f"- **Taken:** {_esc(e['taken'])}")
@@ -177,7 +190,10 @@ def _render_snapshot(e, config, page_dir):
     if harnesses:
         meta.append("- **Harness:** " + ", ".join(harnesses))
     meta += [_file_line(config, role, rel, page_dir) for role, rel in e["files"].items()]
-    out = [f'??? info "{_esc_title(_label(e))}"\n', _indent("\n".join(meta), 4) + "\n"]
+    title = _label(e)
+    if with_model:
+        title = " ".join(x for x in (e["model"], e["version"]) if x) + " · " + title
+    out = [f'??? info "{_esc_title(title)}"\n', _indent("\n".join(meta), 4) + "\n"]
     lines = pm.Lines(config["docs_dir"], e)
     for group, _, secs in pm.groups(e):
         width = max(2, len(str(len(secs) - 1)))

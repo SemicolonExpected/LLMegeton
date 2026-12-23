@@ -8,6 +8,10 @@ edit_uri: edit/main/docs/
 extra_css:
   - stylesheets/extra.css
 
+extra_javascript:
+  - javascripts/capability-timeline.js
+  - javascripts/prompt-diffs.js
+
 theme:
   name: material
   features:
@@ -60,11 +64,13 @@ nav:
     - Recurring Tasks: recurring-tasks/index.md
   - Models:
     - Models: models/index.md
+    - What Models Think of Other Models: models/personalities.md
     - Claude:
       - Claude: models/claude/Sonnet-5.5/index.md
       - Claude Science: models/claude/claude-tips/index.md
       - Bug Zoo: models/claude/bug-zoo/index.md
       - System Prompts: models/claude/prompts/index.md
+      - Prompt Diffs: models/prompt-diffs.md
     - Muse: 
       - Muse Spark 1.3: models/muse/index.md
       - Bug Zoo: models/muse/bug-zoo/index.md
@@ -77,6 +83,7 @@ nav:
       - Bug Zoo: models/notion-ai/bug-zoo/index.md
   - About: 
     - SemicolonExpected: whoami.md
+    - Methods: methods.md
     - Agents:
       - Daimon: models/daimon/index.md
       - Unnamed Sleeping Agent: models/daimon/unseen-watcher/index.md
@@ -84,3 +91,4 @@ nav:
 hooks:
   - hooks.py
   - prompt_hooks.py
+  - capability_hooks.py
