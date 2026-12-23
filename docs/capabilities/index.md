@@ -1,9 +1,62 @@
-# Capabilities
+# Capabilities Timelines
 
-What language models can actually do — and where they fall over. This is the honest map, not the marketing copy.
+Every few months, a company announces a feature as new. Often, another agent already gave it to users. This page tracks who got there first.
 
-!!! note "A note on dates"
-    Model capabilities move fast. Anything here dated more than ~6 months ago deserves a second look.
+Each date marks when a company first let users of its consumer app use the feature with its agent.
+
+*Consumer capabilities by company, dated to first release.*
+
+<!-- CAPABILITY-KEY -->
+
+## Live voice
+
+<!-- CAPABILITY lane="Live voice" -->
+
+## Seeing through the camera
+
+<!-- CAPABILITY lane="Seeing through the camera" -->
+
+## Remote GUI control
+
+<!-- CAPABILITY lane="Remote GUI control" -->
+
+Remote GUI control like Skydive is a bit silly, and only worth it for the rare things an agent can't do from a shell. Few tasks need it, and I'd like to keep using my own computer while the agent works, thanks. Asking people to lend an AI their spare RAM is one thing; handing it the mouse is another. Robots mostly don't need a GUI. It's an affordance for humans, who aren't built to do everything from a command line.
+
+Also, while it's a cute demo, please don't use it to [move files around](https://www.zdnet.com/innovation/openai-skydive-computer-use-agent-hands-on/). Huge token waste. You can move every PDF from Downloads into a subfolder using:
+
+```bash
+mkdir -p ~/Downloads/PDFs && mv ~/Downloads/*.pdf ~/Downloads/PDFs/
+```
+
+You're welcome. You can buy me a coffee with the money you saved on tokens [here](https://ko-fi.com/semicolonexpected/?ref=llmegeton-cap). <sup>jk unless?</sup>
+
+## Browser agent you can take over
+
+<!-- CAPABILITY lane="Browser agent you can take over" -->
+
+## Computer use for developers
+
+<!-- CAPABILITY lane="Computer use for developers" -->
+
+## Personal assistant agent
+
+<!-- CAPABILITY lane="Personal assistant agent" -->
+
+## Desktop work agent
+
+<!-- CAPABILITY lane="Desktop work agent" -->
+
+## Assistant inside existing apps
+
+<!-- CAPABILITY lane="Assistant inside existing apps" -->
+
+## Memory
+
+<!-- CAPABILITY lane="Memory" -->
+
+## Artifacts and Projects
+
+<!-- CAPABILITY lane="Artifacts and Projects" -->
 
 ## Language
 

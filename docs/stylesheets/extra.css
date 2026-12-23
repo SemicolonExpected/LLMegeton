@@ -140,3 +140,28 @@
   -webkit-mask-image: var(--md-admonition-icon--cognitohazard);
           mask-image: var(--md-admonition-icon--cognitohazard);
 }
+
+/* Capabilities timeline (docs/javascripts/capability-timeline.js) */
+.cap-timeline { overflow-x: auto; margin: .2em 0 .4em; }
+.cap-timeline svg { display: block; max-width: none; font-family: var(--md-text-font-family, sans-serif); }
+.cap-timeline .cap-year { font-size: 12px; fill: var(--md-default-fg-color--light, #666); }
+.cap-timeline .cap-start { font-weight: 600; }
+.cap-timeline .cap-label { font-size: 11px; fill: var(--md-default-fg-color, #222); }
+.cap-key { display: flex; flex-wrap: wrap; gap: .4em 1.2em; font-size: .8em; margin: .4em 0 1.2em; }
+.cap-key .cap-dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .4em; vertical-align: -.05em; }
+.cap-timeline .cap-axis { stroke: var(--md-default-fg-color--lighter, #bbb); stroke-width: 1; }
+.cap-timeline .cap-grid { stroke: var(--md-default-fg-color--lightest, #ddd); stroke-width: 1; }
+.cap-timeline .cap-grid-minor { stroke: var(--md-default-fg-color--lightest, #eee); stroke-dasharray: 2 4; }
+.cap-timeline .cap-event:hover circle { r: 8; }
+
+/* Prompt diffs page (docs/javascripts/prompt-diffs.js) */
+.pd-controls { display: flex; flex-wrap: wrap; gap: .6em 1.2em; margin: 1em 0; align-items: center; }
+.pd-controls select { max-width: 22em; }
+.pd-row { border-bottom: 1px solid var(--md-default-fg-color--lightest, #ddd); padding: .3em 0; }
+.pd-row summary { cursor: pointer; }
+.pd-badge { display: inline-block; min-width: 6.5em; font-size: .75em; text-transform: uppercase; letter-spacing: .04em; }
+.pd-changed { color: #b26a00; } .pd-added { color: #1a7f37; } .pd-removed { color: #cf222e; } .pd-unchanged { color: var(--md-default-fg-color--light, #777); }
+.pd-diff { white-space: pre-wrap; font-size: .75em; max-height: 32em; overflow: auto; }
+.pd-diff .pd-add { background: rgba(46, 160, 67, .18); display: block; }
+.pd-diff .pd-del { background: rgba(248, 81, 73, .18); display: block; }
+.pd-diff .pd-ctx { display: block; opacity: .75; }

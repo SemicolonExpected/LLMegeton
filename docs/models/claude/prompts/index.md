@@ -1,80 +1,38 @@
 # System Prompts
 
-We are working on showing a master prompt that highlights the differences between different model’s prompts. 
+Every agent's system prompts on one page. We are adding these as we get them. Each snapshot date opens to that prompt's sections. The [raw files](../../../assets/prompts/index.md) page lists every raw prompt file.
 
-We are adding these as we get them.
+# Claude
 
-## Base Claude
+{%
+  include-markdown "../Prompt Snapshots.md"
+  start="<!-- snapshots:start -->"
+%}
 
-He’s just Claude.
+## Claude Code
 
-### Opus 5.5 
+This one has a Coordinator Claude who can't bash (nor see his own files) and a Thread Claude who needs the Coordinator's approval.
 
-??? note "Base Prompt"
-    ```txt
-    {%
-      include-markdown "./prompts/system-prompt.launched-with-opus-5-5.20261005-153803.txt"
-      rewrite-relative-urls=false
-    %}
-    ```
+Agent types: claude, claude-code-guide, Explore, general-purpose, Plan, statusline-setup
 
-??? note "Append Prompt"
-    ```txt
-    {%
-      include-markdown "./prompts/append-system-prompt.launched-with-opus-5-5.20261005-153803.txt"
-      rewrite-relative-urls=false
-    %}
-    ```
-
-
-### Sonnet 5.5 
-
-??? note "Base Prompt"
-    ```txt
-    {%
-      include-markdown "./prompts/system-prompt_sonnet-5-5_live_20261028.txt"
-      rewrite-relative-urls=false
-    %}
-    ```
-
-??? note "Append Prompt"
-    ```txt
-    {%
-      include-markdown "./prompts/append-system-prompt_sonnet-5-5_live_20261028.txt"
-      rewrite-relative-urls=false
-    %}
-    ```
-
-### Haiku 4.5 
-
-??? note "Base Prompt"
-    ```txt
-    {%
-      include-markdown "./prompts/claude-system-prompt_haiku.txt"
-      rewrite-relative-urls=false
-    %}
-    ```
-
-
-??? note "Append Prompt"
-    ```txt
-    {%
-      include-markdown "./prompts/claude-append-system-prompt_haiku.txt"
-      rewrite-relative-urls=false
-    %}
-    ```
-
-## Code Claude
-
-This one has a Coordinator Claude who can't bash (nor see his own files) and a Thread Claude who needs the Coordinator's approval. 
+!!! note
+    Claude Code’s base prompt only exists in Coordinator Claude’s context since it never gets to be passed to a subagent and Coordinator Claude has no access to “Bash or file writing tools”. As such, the base system-prompt is a reconstruction made from the Coordinator passing its system prompt to a Thread Claude.
 
 ??? note "Full Prompt Reconstructed"
     {%
-      include-markdown "./prompts/full-system-prompt-reconstructed_md.md"
+      include-markdown "../../../assets/prompts/claude/claude-code/full-system-prompt-reconstructed.txt"
     rewrite-relative-urls=false
     %}
 
-## Science Claude
+## Claude Science
 
 TBA
 
+# Muse
+
+From the [Muse Spark 1.3](../../muse/index.md) page.
+
+{%
+  include-markdown "../../muse/index.md"
+  start="<!-- prompt:start -->"
+%}

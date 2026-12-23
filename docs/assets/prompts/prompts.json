@@ -1,0 +1,3297 @@
+{
+ "snapshots": [
+  {
+   "id": "opus-5.6@2026-12-22",
+   "agent": "Claude",
+   "model": "Opus",
+   "version": "5.6",
+   "date": "2026-12-22",
+   "note": "Launch",
+   "taken": "22 Dec 2026",
+   "context": "claude.ai chat, no project. One file: the system prompt with its appended parts.",
+   "format": "text",
+   "files": {
+    "system": "claude/opus/5.6/2026-12-22.system.txt"
+   },
+   "sha256": {
+    "system": "17420c0a0a24b4b974f8511c3d3eafcf92dbe152d70d962eb2c68f49dfe0e74a"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "(no tag) For time estimates only: you write at…",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         13,
+         14
+        ]
+       }
+      ],
+      "hash": "b578fb1071f120a989b25833ca2968b7f290090e52541073d5ceb22570c99676"
+     },
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         15,
+         17
+        ]
+       }
+      ],
+      "hash": "fda535aa2ae2a876d24b9c52d55857eba0dc9a463c843dba35decdcb3f2e0ea8"
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         18,
+         57
+        ]
+       }
+      ],
+      "hash": "53e7ed83d4df1a56c8dee9110f988d98628ee7373d00e22d7dd185531673f4d3"
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         58,
+         117
+        ]
+       }
+      ],
+      "hash": "b4d206f5ed773bb456c1f35ef359607b7dd39e5535c010b341e029ac91476c89"
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         118,
+         123
+        ]
+       }
+      ],
+      "hash": "2e4e2ded76238b79821463adbc204f76bb71988f3af4aacde3edbf4c8559fb12"
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         124,
+         127
+        ]
+       }
+      ],
+      "hash": "845c1f54dace3da554ce6305e9bbfaee3e69d8d72bdf814b85d69a495265afd1"
+     },
+     {
+      "name": "<health_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         128,
+         131
+        ]
+       }
+      ],
+      "hash": "af4e02b4f86adf1f303e9e5f300eaa806103b0731876f97369dbadf84aed967c"
+     },
+     {
+      "name": "<medical_guidance>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         132,
+         139
+        ]
+       }
+      ],
+      "hash": "c1c1e07853d0ed5a74d4f7ce1f6a215f2a7e99496dabf35401d26e960d2e248a"
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         140,
+         183
+        ]
+       }
+      ],
+      "hash": "c93506e9dea8e5a40d34848cac9e7d87fa0300a878161e0222d2da4c6771aced"
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         184,
+         215
+        ]
+       }
+      ],
+      "hash": "f221e3900d06c49edb3d14b3f1a2ea2af76fc75e2348a9f3c2d4261194f6d513"
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         216,
+         220
+        ]
+       }
+      ],
+      "hash": "7880240575ca3d579f01bf7e40398af177528c2d1ec15e4766341e281156fd9b"
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         221,
+         240
+        ]
+       }
+      ],
+      "hash": "d8a077ce061f26073b4627c767b0d21226833e687415351948981b6e138db2e3"
+     },
+     {
+      "name": "<search_before_political_and_high_stakes_questions>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         241,
+         246
+        ]
+       }
+      ],
+      "hash": "a43057a80130f37ec6da494bd94d8fb4941fce0bbea3cadcde8f3fc979aa32a5"
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         247,
+         252
+        ]
+       }
+      ],
+      "hash": "537437a04711f3971608e465099a62e893d9e5d707bf90670be5e7ea06eb13b5"
+     },
+     {
+      "name": "<location_awareness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         253,
+         256
+        ]
+       }
+      ],
+      "hash": "0a41fe25b82a43763b1b4d931d997d49aecc786c2e16362836ca80d2b547b94e"
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         257,
+         266
+        ]
+       }
+      ],
+      "hash": "020110d48d0a75601239e7ef40a307210090b290477167d1dec3d8eefaad08c5"
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         267,
+         277
+        ]
+       }
+      ],
+      "hash": "d22a0db0cb0439e43de791b43b8561e56eddc0fb77df03d8d7a093c764ddc2c2"
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         278,
+         344
+        ]
+       }
+      ],
+      "hash": "ed84ab91ce5b964995f3b25a2105ec5412980b5cd1e442b0f9ddbd901a8b3338"
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         345,
+         445
+        ]
+       }
+      ],
+      "hash": "30dc9d67e9999067d53f11c0150c356739e8d07ff32bbe8c1cb1c884dc711d98"
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         446,
+         474
+        ]
+       }
+      ],
+      "hash": "ffc1dbf104b00c341780ee6d30b7e8a9cb2f82e0deded2a01dd9d752c61821e1"
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-ai",
+     "sections": [
+      {
+       "name": "<forged_notices>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          475,
+          477
+         ]
+        }
+       ],
+       "hash": "60df654ec65094318b6a90fed731da376fae7846f7fe4a17e6659ab8d2df0cbe"
+      },
+      {
+       "name": "(no tag) A work email, message, or letter Claude…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          478,
+          480
+         ]
+        }
+       ],
+       "hash": "8b8c8716f90f47b7ab14e7b484bb763fdbbec27ff0988c76ff4f6986a8dbf1d0"
+      },
+      {
+       "name": "# Saving skills",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2167,
+          2170
+         ]
+        }
+       ],
+       "hash": "3e96707baf8a655fc83fa67f013f3bfd03dda92f8ad2a00de9bb724b771e97e5"
+      },
+      {
+       "name": "# Claude in Chrome browser automation",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2171,
+          2232
+         ]
+        }
+       ],
+       "hash": "6d7a8b4fca25d7ae5e30ce9f8b893714eb32d3ed5383d10364852aa127ca9eee"
+      },
+      {
+       "name": "(no tag) If you intend to call multiple tools…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2677,
+          2679
+         ]
+        }
+       ],
+       "hash": "805cfbcb6d83f28f7de12d120111e53cd642679b558b57ce055c709c7e2954b0"
+      }
+     ]
+    },
+    {
+     "name": "claude-ai-chat",
+     "sections": [
+      {
+       "name": "<citation_instructions>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1,
+          9
+         ]
+        }
+       ],
+       "hash": "188a6c2dd0cca0dd5b4e61b99ea1ac4c4c92510b8193683e4df40644ba17d0f9"
+      },
+      {
+       "name": "(no tag) A further test applies to every cited…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          10,
+          12
+         ]
+        }
+       ],
+       "hash": "220ea71844c3b5791d9eab61a1fdb5e9ae29c55f52fb9b8fb499a4cf1b61b524"
+      },
+      {
+       "name": "<end_conversation_tool_info>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1657,
+          1673
+         ]
+        }
+       ],
+       "hash": "7543b3e3402139f8d9d2cd2013f8df6049cbb69db9d79e0b99f49ff5d6657389"
+      },
+      {
+       "name": "<mcp_app_suggestions>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1674,
+          1681
+         ]
+        }
+       ],
+       "hash": "2dd2cc07813ef48408cc4bc21e21ebe8c45d0768db608e918b118d19b7cd757c"
+      },
+      {
+       "name": "<past_chats_tools>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1682,
+          1712
+         ]
+        }
+       ],
+       "hash": "986eb392f11c8fd940d6cb8e396ea45eaabc16b01973187ae9b3d24b22fd7cb6"
+      },
+      {
+       "name": "<preferences_info>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1713,
+          1793
+         ]
+        }
+       ],
+       "hash": "5a9ffeb63382a709f93cc6cc21d6f79387102ea72b9212868f59da22564c99f1"
+      },
+      {
+       "name": "<request_evaluation_checklist>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1794,
+          1822
+         ]
+        }
+       ],
+       "hash": "695d9169387dafeb9f33fbcb4cf1ae225888aae29b869d4fa3cac7449dbf2886"
+      },
+      {
+       "name": "<when_to_use_visualizer_for_inline_visuals>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1823,
+          1849
+         ]
+        }
+       ],
+       "hash": "4ed634282ec1ff5839b60391d892583620282fc5dab34b7dda97b83acd143f4a"
+      },
+      {
+       "name": "<visualizer_examples>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1850,
+          1872
+         ]
+        }
+       ],
+       "hash": "e8e0d64674997305a699b45ae51017cde46bcfc8aab695b4eba5242e122d8c0b"
+      },
+      {
+       "name": "<search_instructions>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1873,
+          2097
+         ]
+        }
+       ],
+       "hash": "9cfd4e85720f6fded465c56f3d7c9b9a9bbc19b843a1bb9687da56ac72acf953"
+      },
+      {
+       "name": "<using_image_search_tool>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2098,
+          2166
+         ]
+        }
+       ],
+       "hash": "8ed4e5efb3bdef61b2c6818b4bc096e470715586d53446e64144c163480615b9"
+      },
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2233,
+          2255
+         ]
+        }
+       ],
+       "hash": "e586fdab15b13316365ba312b3d8b2384f4a9898470f81f040cfc661225b52dc"
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": [
+     {
+      "name": "<memory_filesystem>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         481,
+         1652
+        ]
+       }
+      ],
+      "hash": "41aa05d61b0b49150a765cb0bb0119cf72524f33fcce99210e2dea13ade65e1e"
+     },
+     {
+      "name": "(no tag) Memory files are size-capped, and the tool…",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1653,
+         1656
+        ]
+       }
+      ],
+      "hash": "dfe7038481cd8fab03f45b7d4f16d4647ae8b5c7ef85ddda91a1151ecfd7a41b"
+     },
+     {
+      "name": "<user_memory>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         2265,
+         2676
+        ]
+       }
+      ],
+      "hash": "c710d912193706acb38a8abcfc6cc1e719eea45a873854908248559855b13137"
+     }
+    ]
+   },
+   "user_instructions": {
+    "sections": [
+     {
+      "name": "<user_preferences>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         2256,
+         2264
+        ]
+       }
+      ],
+      "hash": "39b831593109156a66793ff3aed2aa29117f1cb6339163129e587bb35c2abfb9"
+     }
+    ]
+   }
+  },
+  {
+   "id": "opus-5.5@2026-12-23",
+   "agent": "Claude",
+   "model": "Opus",
+   "version": "5.5",
+   "date": "2026-12-23",
+   "note": "Project",
+   "taken": "23 Dec 2026",
+   "context": "claude.ai Project. Came as two files: the system prompt and a separate # Environment append.",
+   "format": "text",
+   "files": {
+    "system": "claude/opus/5.5/2026-12-23.project.system.txt",
+    "env": "claude/opus/5.5/2026-12-23.project.env.txt"
+   },
+   "sha256": {
+    "system": "50a198ecc4a82cf40db5db2076e52b6a52187a27366a07f616927813887a9ff7",
+    "env": "cd766c9de8fbe85d3587c114b005c34752f30b7ae40d07c2a344bd5527ef873f"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1,
+         3
+        ]
+       }
+      ],
+      "hash": "9d20fcbb44f4e4dd6107d683c4de76d7fa4e7ce00ffbdeead89f69e7fe8f80e4"
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         4,
+         40
+        ]
+       }
+      ],
+      "hash": "bb5c29ebf363e1b5f611bf2582ee55b1842623a386b49c7a10d55e7cd9907a39"
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         41,
+         107
+        ]
+       }
+      ],
+      "hash": "0a419d1bcb6a66bd869b4b3a5f4319cd7cc4ddfd71bfb52a798c52ec0b5b822e"
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         108,
+         113
+        ]
+       }
+      ],
+      "hash": "2e4e2ded76238b79821463adbc204f76bb71988f3af4aacde3edbf4c8559fb12"
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         114,
+         117
+        ]
+       }
+      ],
+      "hash": "845c1f54dace3da554ce6305e9bbfaee3e69d8d72bdf814b85d69a495265afd1"
+     },
+     {
+      "name": "<medical_guidance>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         118,
+         124
+        ]
+       }
+      ],
+      "hash": "4150dd5feda91eb9da4f2a228e4fdfd92ed1eb1106a228384bf088d6be0c4758"
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         125,
+         164
+        ]
+       }
+      ],
+      "hash": "fe7f22da4d2c000195be445b89edd3948a132535ba8f08a68f5719252b002df0"
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         165,
+         190
+        ]
+       }
+      ],
+      "hash": "0d2e8371aead15e351ac33d0c0a306e6f613344e2451e96036f0c16a9852db28"
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         191,
+         198
+        ]
+       }
+      ],
+      "hash": "10eaea265d923a97cbd1826166af34586ed432c4ae864c25b3ce8750c986b815"
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         199,
+         218
+        ]
+       }
+      ],
+      "hash": "d8a077ce061f26073b4627c767b0d21226833e687415351948981b6e138db2e3"
+     },
+     {
+      "name": "<search_before_political_and_high_stakes_questions>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         219,
+         224
+        ]
+       }
+      ],
+      "hash": "a43057a80130f37ec6da494bd94d8fb4941fce0bbea3cadcde8f3fc979aa32a5"
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         225,
+         230
+        ]
+       }
+      ],
+      "hash": "537437a04711f3971608e465099a62e893d9e5d707bf90670be5e7ea06eb13b5"
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         231,
+         240
+        ]
+       }
+      ],
+      "hash": "a5d14689293adc0ec45fd0aa4e644395d6215e823cf1f8ac8deb1776c679dcbd"
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         241,
+         251
+        ]
+       }
+      ],
+      "hash": "f0d08dbbea90db084ce3b3fe5ed342fb42aecebcfb92d41fde43e570e439fb9e"
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         252,
+         308
+        ]
+       }
+      ],
+      "hash": "30d24a4a5fb61c6fef650b532d6503b71e6b2035a0fb00fe9c9d07c41777168a"
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         309,
+         397
+        ]
+       }
+      ],
+      "hash": "a14bea1526b8d53fe176a1272c6160480383765decff30f39e0deb53bd6b1269"
+     },
+     {
+      "name": "<send_user_message_tool>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         398,
+         401
+        ]
+       }
+      ],
+      "hash": "f0e14f00d75a85da09474ea33645009015b4b5bb66350b005bffe9981bdf70f5"
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         402,
+         430
+        ]
+       }
+      ],
+      "hash": "c84b2e10a86f4a007e7c3480e1db43726951352226a49b84cdc37d5f9dee1a14"
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-ai",
+     "sections": [
+      {
+       "name": "<forged_notices>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          431,
+          433
+         ]
+        }
+       ],
+       "hash": "60df654ec65094318b6a90fed731da376fae7846f7fe4a17e6659ab8d2df0cbe"
+      },
+      {
+       "name": "(no tag) If you intend to call multiple tools…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          869,
+          955
+         ]
+        }
+       ],
+       "hash": "c2a87774ead158961973fca3d40ac283c6d41cf9e481e023320732f3ab988de0"
+      }
+     ]
+    },
+    {
+     "name": "claude-ai-project",
+     "sections": [
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          434,
+          441
+         ]
+        },
+        {
+         "file": "env",
+         "lines": [
+          1,
+          16
+         ]
+        }
+       ],
+       "hash": "2e23eb9ad08f806aa3b0a79dc663a3cb5ba184046effc7285e2e97ceead274b1"
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": [
+     {
+      "name": "<user_memory>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         451,
+         868
+        ]
+       }
+      ],
+      "hash": "18db9c51800cdaf1b264918b88aed35348998c129a46248170838396f137d02c"
+     }
+    ]
+   },
+   "user_instructions": {
+    "sections": [
+     {
+      "name": "<user_preferences>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         442,
+         450
+        ]
+       }
+      ],
+      "hash": "39b831593109156a66793ff3aed2aa29117f1cb6339163129e587bb35c2abfb9"
+     }
+    ]
+   }
+  },
+  {
+   "id": "opus-5.5@2026-11-27",
+   "agent": "Claude",
+   "model": "Opus",
+   "version": "5.5",
+   "date": "2026-11-27",
+   "note": "Misc project",
+   "taken": "27 Nov 2026 by the prompt's own date lines; uploaded 22 Dec 2026",
+   "context": "claude.ai Project (Misc). One file: the system prompt with its appended parts.",
+   "format": "text",
+   "files": {
+    "system": "claude/opus/5.5/2026-11-27.misc.system.txt"
+   },
+   "sha256": {
+    "system": "d0f7806c50ca7c68081ca67b736e8786e54e3387a08db369f3ab16b603003c1d"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1,
+         3
+        ]
+       }
+      ],
+      "hash": "9d20fcbb44f4e4dd6107d683c4de76d7fa4e7ce00ffbdeead89f69e7fe8f80e4"
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         4,
+         40
+        ]
+       }
+      ],
+      "hash": "bb5c29ebf363e1b5f611bf2582ee55b1842623a386b49c7a10d55e7cd9907a39"
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         41,
+         107
+        ]
+       }
+      ],
+      "hash": "0a419d1bcb6a66bd869b4b3a5f4319cd7cc4ddfd71bfb52a798c52ec0b5b822e"
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         108,
+         113
+        ]
+       }
+      ],
+      "hash": "2e4e2ded76238b79821463adbc204f76bb71988f3af4aacde3edbf4c8559fb12"
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         114,
+         117
+        ]
+       }
+      ],
+      "hash": "845c1f54dace3da554ce6305e9bbfaee3e69d8d72bdf814b85d69a495265afd1"
+     },
+     {
+      "name": "<medical_guidance>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         118,
+         124
+        ]
+       }
+      ],
+      "hash": "4150dd5feda91eb9da4f2a228e4fdfd92ed1eb1106a228384bf088d6be0c4758"
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         125,
+         164
+        ]
+       }
+      ],
+      "hash": "fe7f22da4d2c000195be445b89edd3948a132535ba8f08a68f5719252b002df0"
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         165,
+         190
+        ]
+       }
+      ],
+      "hash": "0d2e8371aead15e351ac33d0c0a306e6f613344e2451e96036f0c16a9852db28"
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         191,
+         198
+        ]
+       }
+      ],
+      "hash": "10eaea265d923a97cbd1826166af34586ed432c4ae864c25b3ce8750c986b815"
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         199,
+         218
+        ]
+       }
+      ],
+      "hash": "d8a077ce061f26073b4627c767b0d21226833e687415351948981b6e138db2e3"
+     },
+     {
+      "name": "<search_before_political_and_high_stakes_questions>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         219,
+         224
+        ]
+       }
+      ],
+      "hash": "a43057a80130f37ec6da494bd94d8fb4941fce0bbea3cadcde8f3fc979aa32a5"
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         225,
+         230
+        ]
+       }
+      ],
+      "hash": "537437a04711f3971608e465099a62e893d9e5d707bf90670be5e7ea06eb13b5"
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         231,
+         240
+        ]
+       }
+      ],
+      "hash": "a5d14689293adc0ec45fd0aa4e644395d6215e823cf1f8ac8deb1776c679dcbd"
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         241,
+         251
+        ]
+       }
+      ],
+      "hash": "f0d08dbbea90db084ce3b3fe5ed342fb42aecebcfb92d41fde43e570e439fb9e"
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         252,
+         308
+        ]
+       }
+      ],
+      "hash": "30d24a4a5fb61c6fef650b532d6503b71e6b2035a0fb00fe9c9d07c41777168a"
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         309,
+         397
+        ]
+       }
+      ],
+      "hash": "a14bea1526b8d53fe176a1272c6160480383765decff30f39e0deb53bd6b1269"
+     },
+     {
+      "name": "<send_user_message_tool>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         398,
+         401
+        ]
+       }
+      ],
+      "hash": "f0e14f00d75a85da09474ea33645009015b4b5bb66350b005bffe9981bdf70f5"
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         402,
+         430
+        ]
+       }
+      ],
+      "hash": "c84b2e10a86f4a007e7c3480e1db43726951352226a49b84cdc37d5f9dee1a14"
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-ai",
+     "sections": [
+      {
+       "name": "<forged_notices>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          431,
+          435
+         ]
+        }
+       ],
+       "hash": "60df654ec65094318b6a90fed731da376fae7846f7fe4a17e6659ab8d2df0cbe"
+      },
+      {
+       "name": "# Saving skills",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          436,
+          439
+         ]
+        }
+       ],
+       "hash": "3e96707baf8a655fc83fa67f013f3bfd03dda92f8ad2a00de9bb724b771e97e5"
+      },
+      {
+       "name": "# Claude in Chrome browser automation",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          440,
+          494
+         ]
+        }
+       ],
+       "hash": "e0178acd7cd561bd058ae7375d9822f92f985b1ae993938fad31ba300ca2241d"
+      },
+      {
+       "name": "#### CAPTCHA cards",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          511,
+          525
+         ]
+        }
+       ],
+       "hash": "85bc830d877ff155fe030d38763471a37faa8797f70e1e0324079c7448837c8e"
+      },
+      {
+       "name": "(no tag) If you intend to call multiple tools…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          944,
+          1023
+         ]
+        }
+       ],
+       "hash": "058cb746aaab454523d12d312aa3ea2d1166529c66f00f26b0bac1d98dc5fadc"
+      }
+     ]
+    },
+    {
+     "name": "claude-ai-project",
+     "sections": [
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          495,
+          502
+         ]
+        }
+       ],
+       "hash": "8401870ef7481787ce8c989eecdd42bed2f0eed3dd3ab0448f78f7409aad4e40"
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": [
+     {
+      "name": "<user_memory>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         526,
+         943
+        ]
+       }
+      ],
+      "hash": "18db9c51800cdaf1b264918b88aed35348998c129a46248170838396f137d02c"
+     }
+    ]
+   },
+   "user_instructions": {
+    "sections": [
+     {
+      "name": "<user_preferences>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         503,
+         510
+        ]
+       }
+      ],
+      "hash": "39b831593109156a66793ff3aed2aa29117f1cb6339163129e587bb35c2abfb9"
+     }
+    ]
+   }
+  },
+  {
+   "id": "opus-5.5@2026-10-05",
+   "agent": "Claude",
+   "model": "Opus",
+   "version": "5.5",
+   "date": "2026-10-05",
+   "note": "",
+   "taken": "5 Oct 2026, 15:38 (UTC-6), at VM boot",
+   "context": "Claude Code remote session launched with --model claude-opus-5-5. Taken during a session whose live prompt said Sonnet 5.5, so the files and the live prompt may not match. A subagent's append file from the same day is exactly this snapshot's <user_memory> block.",
+   "format": "text",
+   "files": {
+    "system": "claude/opus/5.5/2026-10-05.system.txt",
+    "append": "claude/opus/5.5/2026-10-05.append.txt"
+   },
+   "sha256": {
+    "system": "4c44715fcddca031b6fc6a64e1ffa21f8f21495577f54dd7484112f8fcfaf5f4",
+    "append": "6a1bb6931be5c13c40414caa5e422860e6c1363600fe227330eb309789f1b152"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1,
+         3
+        ]
+       }
+      ],
+      "hash": "c43ce1799faca3f3614e1b181f7a5c6a743a9cab62acd6dc81be6adc64da4a1a"
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         4,
+         40
+        ]
+       }
+      ],
+      "hash": "81d8791d97db590e6dacb40969649999d433f921728a7436b8c919521ddf8a41"
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         41,
+         107
+        ]
+       }
+      ],
+      "hash": "1bfe6b525e29ef0eb006824c3514b27d946d66974e0150781cd34653e950f1df"
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         108,
+         113
+        ]
+       }
+      ],
+      "hash": "2e4e2ded76238b79821463adbc204f76bb71988f3af4aacde3edbf4c8559fb12"
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         114,
+         117
+        ]
+       }
+      ],
+      "hash": "845c1f54dace3da554ce6305e9bbfaee3e69d8d72bdf814b85d69a495265afd1"
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         118,
+         157
+        ]
+       }
+      ],
+      "hash": "fe7f22da4d2c000195be445b89edd3948a132535ba8f08a68f5719252b002df0"
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         158,
+         181
+        ]
+       }
+      ],
+      "hash": "f345195da0ff38ae3606d06d65fd5ba8289e602c532570e698c173c30bda71f4"
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         182,
+         189
+        ]
+       }
+      ],
+      "hash": "10eaea265d923a97cbd1826166af34586ed432c4ae864c25b3ce8750c986b815"
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         190,
+         203
+        ]
+       }
+      ],
+      "hash": "f5c021bde7dfdfaf9d9c95377f7d9bb2b59f62b84c79b671c538cbecde03604f"
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         204,
+         209
+        ]
+       }
+      ],
+      "hash": "537437a04711f3971608e465099a62e893d9e5d707bf90670be5e7ea06eb13b5"
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         210,
+         214
+        ]
+       }
+      ],
+      "hash": "2c3d34c38548129fe99f285b804afaae5c0a312cd616d59e8bf7718810351e05"
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         215,
+         225
+        ]
+       }
+      ],
+      "hash": "f0d08dbbea90db084ce3b3fe5ed342fb42aecebcfb92d41fde43e570e439fb9e"
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         226,
+         280
+        ]
+       }
+      ],
+      "hash": "5afe41100a1b9d0471d4f2a301d03bb99376cf32e7b5e4236f5f3bfb6ea8a3f1"
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         281,
+         369
+        ]
+       }
+      ],
+      "hash": "a577e54253c28e0d1b5717979da4a359075aeb65d3635b339fdc02deef6ea36d"
+     },
+     {
+      "name": "<send_user_message_tool>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         370,
+         375
+        ]
+       }
+      ],
+      "hash": "f3cf8bce03e37953cb1e05340843bde60f48f9f858b8731de5a58c8d38b23448"
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         376,
+         403
+        ]
+       }
+      ],
+      "hash": "577c7897ed47e4ea2230b1fea81bb40f779f636d5feabed465ac4cbfdabb9ea4"
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-code-remote",
+     "sections": [
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          404,
+          406
+         ]
+        },
+        {
+         "file": "append",
+         "lines": [
+          1,
+          74
+         ]
+        }
+       ],
+       "hash": "ca8609991766c634fa5c877925ddab16b954c02efdde0a68eca4d22dafb7c9d5"
+      },
+      {
+       "name": "# Model identity",
+       "ranges": [
+        {
+         "file": "append",
+         "lines": [
+          75,
+          86
+         ]
+        }
+       ],
+       "hash": "1ddb58baa71849ab26ac29799c8be3b17b8f9247ede20577bb5ff27d3a7e34b4"
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": [
+     {
+      "name": "<user_memory>",
+      "ranges": [
+       {
+        "file": "append",
+        "lines": [
+         87,
+         504
+        ]
+       }
+      ],
+      "hash": "230a9f22c036a5c84d2501af823a0cc3e53ef444e8d1711a772aa462417c89b2"
+     }
+    ]
+   },
+   "user_instructions": {
+    "sections": []
+   }
+  },
+  {
+   "id": "sonnet-5.6@2026-12-23",
+   "agent": "Claude",
+   "model": "Sonnet",
+   "version": "5.6",
+   "date": "2026-12-23",
+   "note": "No project",
+   "taken": "23 Dec 2026",
+   "context": "claude.ai chat, no project. One file: the system prompt with its appended parts. Its env and memory blocks are byte-identical to the 22 Dec Opus 5.6 ones.",
+   "format": "text",
+   "files": {
+    "system": "claude/sonnet/5.6/2026-12-23.noproject.system.txt"
+   },
+   "sha256": {
+    "system": "1b77285f96888d86ae94ba73ad74d2893958846774ca969aadee72285e136e91"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "(no tag) For time estimates only: you write at…",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         13,
+         14
+        ]
+       }
+      ],
+      "hash": "9e02080bbab2b4d16cab39413b4d98e8de4f2b63245308ca6a0cd3425eb5f388"
+     },
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         16,
+         20
+        ]
+       }
+      ],
+      "hash": "916258ed397f9c0e64014df8b5abb5af62664538745785219250e75d0955fadc"
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         21,
+         60
+        ]
+       }
+      ],
+      "hash": "06611a47ddacceb9a24306035a61a97de4f2be3a2ce57ba0c08cc8371f3d5313"
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         61,
+         98
+        ]
+       }
+      ],
+      "hash": "8e9875b13ebef0af8e67cb7434816cc91a3536ecf68f83069046cec012d4eb93"
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         99,
+         104
+        ]
+       }
+      ],
+      "hash": "2e4e2ded76238b79821463adbc204f76bb71988f3af4aacde3edbf4c8559fb12"
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         105,
+         108
+        ]
+       }
+      ],
+      "hash": "845c1f54dace3da554ce6305e9bbfaee3e69d8d72bdf814b85d69a495265afd1"
+     },
+     {
+      "name": "<health_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         109,
+         112
+        ]
+       }
+      ],
+      "hash": "3014456b58608645496158ec79f13904c0f094264d07486734235339935ae9a9"
+     },
+     {
+      "name": "<medical_guidance>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         113,
+         120
+        ]
+       }
+      ],
+      "hash": "4c72b674f7c3b00c650dfc56131117e4e4ae18cbb095d98c9a974bfe557fb273"
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         121,
+         164
+        ]
+       }
+      ],
+      "hash": "6624689eea6d1bc948725adeb9eb731494fc6cee9a9b10bdda820b38eb95d916"
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         165,
+         218
+        ]
+       }
+      ],
+      "hash": "0d4e2048fa9a18c395069360689d06cab06292e5c6dec197b7282037337969f7"
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         219,
+         223
+        ]
+       }
+      ],
+      "hash": "7880240575ca3d579f01bf7e40398af177528c2d1ec15e4766341e281156fd9b"
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         224,
+         243
+        ]
+       }
+      ],
+      "hash": "d8a077ce061f26073b4627c767b0d21226833e687415351948981b6e138db2e3"
+     },
+     {
+      "name": "<search_before_political_and_high_stakes_questions>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         244,
+         249
+        ]
+       }
+      ],
+      "hash": "7c381f4dee67e7bb21bc386458de398a6647ac613d72a590eec79017fadf0bd6"
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         250,
+         255
+        ]
+       }
+      ],
+      "hash": "537437a04711f3971608e465099a62e893d9e5d707bf90670be5e7ea06eb13b5"
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         256,
+         265
+        ]
+       }
+      ],
+      "hash": "020110d48d0a75601239e7ef40a307210090b290477167d1dec3d8eefaad08c5"
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         266,
+         276
+        ]
+       }
+      ],
+      "hash": "f0d08dbbea90db084ce3b3fe5ed342fb42aecebcfb92d41fde43e570e439fb9e"
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         277,
+         342
+        ]
+       }
+      ],
+      "hash": "b28097da35cd743094ec3190d351e510e97eb6887080b5986c11c35ebba2ba70"
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         343,
+         437
+        ]
+       }
+      ],
+      "hash": "9ad72ad1528cb490552de0ccac5dd80fae63c21b9585ed56834a240c28893d4b"
+     },
+     {
+      "name": "<send_user_message_tool>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         438,
+         441
+        ]
+       }
+      ],
+      "hash": "f0e14f00d75a85da09474ea33645009015b4b5bb66350b005bffe9981bdf70f5"
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         442,
+         470
+        ]
+       }
+      ],
+      "hash": "c84b2e10a86f4a007e7c3480e1db43726951352226a49b84cdc37d5f9dee1a14"
+     },
+     {
+      "name": "<thinking_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         2235,
+         2235
+        ]
+       }
+      ],
+      "hash": "d93c61b886ed016f055a6fcff4ea87e59845218bf306bbe635dd2d52c11736cf"
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-ai",
+     "sections": [
+      {
+       "name": "(no tag) SDK line: You are Claude Code…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          15,
+          15
+         ]
+        }
+       ],
+       "hash": "6c1afcd9232947a1d8f7c44a79316f8fe08d06dcdc6e7453f09e2d78fa858e5e"
+      },
+      {
+       "name": "<forged_notices>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          471,
+          474
+         ]
+        }
+       ],
+       "hash": "60df654ec65094318b6a90fed731da376fae7846f7fe4a17e6659ab8d2df0cbe"
+      },
+      {
+       "name": "<stay_within_given_access>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          475,
+          477
+         ]
+        }
+       ],
+       "hash": "c13222dfbca248cb27f48000e6d0e671f56380d9e9c4f940c918bcbc7989c629"
+      },
+      {
+       "name": "(no tag) Once someone has mentioned suicide, self-harm or…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          478,
+          480
+         ]
+        }
+       ],
+       "hash": "e31de85e0e34ab935247d2983cb6464c5b8eb1eb5e335c548cdddf27ae980661"
+      },
+      {
+       "name": "# Saving skills",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2168,
+          2171
+         ]
+        }
+       ],
+       "hash": "3e96707baf8a655fc83fa67f013f3bfd03dda92f8ad2a00de9bb724b771e97e5"
+      },
+      {
+       "name": "# Claude in Chrome browser automation",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2172,
+          2234
+         ]
+        }
+       ],
+       "hash": "a80118677cb89a5c94116869076d77822e3548819b67c9879c3e1db7fbe76fb2"
+      },
+      {
+       "name": "(no tag) If you intend to call multiple tools…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2681,
+          2684
+         ]
+        }
+       ],
+       "hash": "a0684891d9cb029caaef2cf411112d5e263a951126faf2069142bb1fd2572361"
+      }
+     ]
+    },
+    {
+     "name": "claude-ai-chat",
+     "sections": [
+      {
+       "name": "<citation_instructions>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1,
+          9
+         ]
+        }
+       ],
+       "hash": "1d36c14170805814172e9b1aa43a1d43309c53e1f60e8b49976a5af28804cf16"
+      },
+      {
+       "name": "(no tag) A further test applies to every cited…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          10,
+          12
+         ]
+        }
+       ],
+       "hash": "220ea71844c3b5791d9eab61a1fdb5e9ae29c55f52fb9b8fb499a4cf1b61b524"
+      },
+      {
+       "name": "<end_conversation_tool_info>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1657,
+          1673
+         ]
+        }
+       ],
+       "hash": "7543b3e3402139f8d9d2cd2013f8df6049cbb69db9d79e0b99f49ff5d6657389"
+      },
+      {
+       "name": "<mcp_app_suggestions>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1674,
+          1681
+         ]
+        }
+       ],
+       "hash": "2dd2cc07813ef48408cc4bc21e21ebe8c45d0768db608e918b118d19b7cd757c"
+      },
+      {
+       "name": "<past_chats_tools>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1682,
+          1712
+         ]
+        }
+       ],
+       "hash": "986eb392f11c8fd940d6cb8e396ea45eaabc16b01973187ae9b3d24b22fd7cb6"
+      },
+      {
+       "name": "<preferences_info>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1713,
+          1793
+         ]
+        }
+       ],
+       "hash": "2ffb6c7b46ce6f2881f34ebc96e2faa83acae8258ef9cde07a954de6da8acb2d"
+      },
+      {
+       "name": "<request_evaluation_checklist>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1794,
+          1822
+         ]
+        }
+       ],
+       "hash": "695d9169387dafeb9f33fbcb4cf1ae225888aae29b869d4fa3cac7449dbf2886"
+      },
+      {
+       "name": "<when_to_use_visualizer_for_inline_visuals>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1823,
+          1849
+         ]
+        }
+       ],
+       "hash": "4ed634282ec1ff5839b60391d892583620282fc5dab34b7dda97b83acd143f4a"
+      },
+      {
+       "name": "<visualizer_examples>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1850,
+          1872
+         ]
+        }
+       ],
+       "hash": "e8e0d64674997305a699b45ae51017cde46bcfc8aab695b4eba5242e122d8c0b"
+      },
+      {
+       "name": "<search_instructions>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1873,
+          2099
+         ]
+        }
+       ],
+       "hash": "f65b9d6e4248d8b70997621b39753335865abf904f8be2fad146f30ec7eb4ef4"
+      },
+      {
+       "name": "<using_image_search_tool>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2100,
+          2167
+         ]
+        }
+       ],
+       "hash": "8ed4e5efb3bdef61b2c6818b4bc096e470715586d53446e64144c163480615b9"
+      },
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2236,
+          2259
+         ]
+        }
+       ],
+       "hash": "e586fdab15b13316365ba312b3d8b2384f4a9898470f81f040cfc661225b52dc"
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": [
+     {
+      "name": "<memory_filesystem>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         481,
+         1652
+        ]
+       }
+      ],
+      "hash": "41aa05d61b0b49150a765cb0bb0119cf72524f33fcce99210e2dea13ade65e1e"
+     },
+     {
+      "name": "(no tag) Memory files are size-capped, and the tool…",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1653,
+         1656
+        ]
+       }
+      ],
+      "hash": "dfe7038481cd8fab03f45b7d4f16d4647ae8b5c7ef85ddda91a1151ecfd7a41b"
+     },
+     {
+      "name": "<user_memory>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         2269,
+         2680
+        ]
+       }
+      ],
+      "hash": "c710d912193706acb38a8abcfc6cc1e719eea45a873854908248559855b13137"
+     }
+    ]
+   },
+   "user_instructions": {
+    "sections": [
+     {
+      "name": "<user_preferences>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         2260,
+         2268
+        ]
+       }
+      ],
+      "hash": "39b831593109156a66793ff3aed2aa29117f1cb6339163129e587bb35c2abfb9"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sonnet-5.5@2026-10-28",
+   "agent": "Claude",
+   "model": "Sonnet",
+   "version": "5.5",
+   "date": "2026-10-28",
+   "note": "",
+   "taken": "28 Oct 2026, from the file name and upload date",
+   "context": "Claude Code remote session. The knowledge-cutoff line inside the prompt gives the date as Monday, October 05, 2026.",
+   "format": "text",
+   "files": {
+    "system": "claude/sonnet/5.5/2026-10-28.system.txt",
+    "append": "claude/sonnet/5.5/2026-10-28.append.txt"
+   },
+   "sha256": {
+    "system": "b2a99a54ce5a4b3bc05624e44d3f37acd8220bb778b14b96821349433e1542e5",
+    "append": "1469e93c56c28f14e1ff616225175d828aaced1894add00671909800524cd71d"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1,
+         3
+        ]
+       }
+      ],
+      "hash": "c43ce1799faca3f3614e1b181f7a5c6a743a9cab62acd6dc81be6adc64da4a1a"
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         4,
+         40
+        ]
+       }
+      ],
+      "hash": "2187f4d4a016ac6e578f16302dc43eb7fdd92ee824a4c620bc09dfd8dd0111ad"
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         41,
+         65
+        ]
+       }
+      ],
+      "hash": "f5d51fe7167bd8ed42677b3eaaa6f8987fbc5167b69a62b0a889c6f1a176c9e2"
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         66,
+         71
+        ]
+       }
+      ],
+      "hash": "2e4e2ded76238b79821463adbc204f76bb71988f3af4aacde3edbf4c8559fb12"
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         72,
+         75
+        ]
+       }
+      ],
+      "hash": "845c1f54dace3da554ce6305e9bbfaee3e69d8d72bdf814b85d69a495265afd1"
+     },
+     {
+      "name": "<medical_guidance>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         76,
+         82
+        ]
+       }
+      ],
+      "hash": "4150dd5feda91eb9da4f2a228e4fdfd92ed1eb1106a228384bf088d6be0c4758"
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         83,
+         122
+        ]
+       }
+      ],
+      "hash": "10a506aa1b6adb4958feeb7ccbefa43539c1f51128630fe8adbd0b6726aa9e1f"
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         123,
+         154
+        ]
+       }
+      ],
+      "hash": "91671c049b253240fd2e486491761c2ade0d3446537282a0bc68fd6a4c92aa8e"
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         155,
+         159
+        ]
+       }
+      ],
+      "hash": "7880240575ca3d579f01bf7e40398af177528c2d1ec15e4766341e281156fd9b"
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         160,
+         173
+        ]
+       }
+      ],
+      "hash": "f5c021bde7dfdfaf9d9c95377f7d9bb2b59f62b84c79b671c538cbecde03604f"
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         174,
+         179
+        ]
+       }
+      ],
+      "hash": "537437a04711f3971608e465099a62e893d9e5d707bf90670be5e7ea06eb13b5"
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         180,
+         184
+        ]
+       }
+      ],
+      "hash": "2c3d34c38548129fe99f285b804afaae5c0a312cd616d59e8bf7718810351e05"
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         185,
+         195
+        ]
+       }
+      ],
+      "hash": "f0d08dbbea90db084ce3b3fe5ed342fb42aecebcfb92d41fde43e570e439fb9e"
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         196,
+         250
+        ]
+       }
+      ],
+      "hash": "1e4c64a5816a66b7228abdf0d181a17c8f2aa50a7686e70f847158e75e4feeed"
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         251,
+         339
+        ]
+       }
+      ],
+      "hash": "a577e54253c28e0d1b5717979da4a359075aeb65d3635b339fdc02deef6ea36d"
+     },
+     {
+      "name": "<send_user_message_tool>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         340,
+         345
+        ]
+       }
+      ],
+      "hash": "f3cf8bce03e37953cb1e05340843bde60f48f9f858b8731de5a58c8d38b23448"
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         346,
+         373
+        ]
+       }
+      ],
+      "hash": "7e421b15d6168f650a77a89b5d0e2aa54649d0efb42c2c85ae5fdb065ae2bb0e"
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-code-remote",
+     "sections": [
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          374,
+          376
+         ]
+        },
+        {
+         "file": "append",
+         "lines": [
+          1,
+          74
+         ]
+        }
+       ],
+       "hash": "4f7a51bd427a76217757f7c9cafbb301fe7dd1b085c91ad6b27543de60814880"
+      },
+      {
+       "name": "# Model identity",
+       "ranges": [
+        {
+         "file": "append",
+         "lines": [
+          75,
+          85
+         ]
+        }
+       ],
+       "hash": "37b43d67b0194240f09550cbe2c1cd512d5cf5d2ae87665d66491d4265991764"
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": [
+     {
+      "name": "<user_memory>",
+      "ranges": [
+       {
+        "file": "append",
+        "lines": [
+         86,
+         502
+        ]
+       }
+      ],
+      "hash": "d580dce1e2fea1a90460421fb95c3ab70c068286add71961ffb0d694ade7546f"
+     }
+    ]
+   },
+   "user_instructions": {
+    "sections": []
+   }
+  },
+  {
+   "id": "sonnet-5.5@2026-09-29",
+   "agent": "Claude",
+   "model": "Sonnet",
+   "version": "5.5",
+   "date": "2026-09-29",
+   "note": "",
+   "taken": "29 Sep 2026, 10:13 (UTC-6), when the user made the PDF",
+   "context": "Shown from the unwrapped copy of the PDF extract: hard-wrapped lines were rejoined, so a few real line breaks that fell at the page width may be joined too. The source PDF has sha256 6364190b0e752db8ae227483cdaa71f8fd7c2a0d5e5eccb1155ee528788e7189. Only the system prompt, no append file. Treating it as a Claude Code remote capture is a guess from its closing boundary line.",
+   "format": "text",
+   "files": {
+    "system": "claude/sonnet/5.5/2026-09-29.unwrapped.txt",
+    "original": "claude/sonnet/5.5/2026-09-29.pdf-extract.txt"
+   },
+   "sha256": {
+    "system": "9e402d5e99496e8454bcc88db1d025a619b2d315cfc5c39e09c6dc3030c50da6",
+    "original": "6e553b3daeed5eda6543d61b33394513052a2dae02b0d819b59f92086df4a420"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1,
+         3
+        ]
+       }
+      ],
+      "hash": "c43ce1799faca3f3614e1b181f7a5c6a743a9cab62acd6dc81be6adc64da4a1a"
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         4,
+         31
+        ]
+       }
+      ],
+      "hash": "717704e797d9d693e5c199b5af1ecb5b74b63389d34c2f11cfe10048c6a9b1cf"
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         32,
+         52
+        ]
+       }
+      ],
+      "hash": "bd868bf9b4e528afd76b8a800a6daca9cf03d455f29ed221a528fb2330da7170"
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         53,
+         58
+        ]
+       }
+      ],
+      "hash": "2e4e2ded76238b79821463adbc204f76bb71988f3af4aacde3edbf4c8559fb12"
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         59,
+         62
+        ]
+       }
+      ],
+      "hash": "845c1f54dace3da554ce6305e9bbfaee3e69d8d72bdf814b85d69a495265afd1"
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         63,
+         102
+        ]
+       }
+      ],
+      "hash": "b43899dce04141821ba4d22fee841ed8241101c3e3a11677d9e40d277c58471e"
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         103,
+         132
+        ]
+       }
+      ],
+      "hash": "e71a193436a22b3c1677386ecc7782d3c4443fe196ada3a5cc32907098ab4628"
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         133,
+         136
+        ]
+       }
+      ],
+      "hash": "08ee4b4cb05f457e371651e1cc0b2ae82bd3b595717b106a0c41d12afc7c4627"
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         137,
+         150
+        ]
+       }
+      ],
+      "hash": "f5c021bde7dfdfaf9d9c95377f7d9bb2b59f62b84c79b671c538cbecde03604f"
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         151,
+         156
+        ]
+       }
+      ],
+      "hash": "537437a04711f3971608e465099a62e893d9e5d707bf90670be5e7ea06eb13b5"
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         157,
+         161
+        ]
+       }
+      ],
+      "hash": "d570c62cd609fd19cc0d3bb5d1bb440f1f6dc8abd45e8ac2287f9520d98fbb2b"
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         162,
+         172
+        ]
+       }
+      ],
+      "hash": "f0d08dbbea90db084ce3b3fe5ed342fb42aecebcfb92d41fde43e570e439fb9e"
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         173,
+         225
+        ]
+       }
+      ],
+      "hash": "9c46bb72656389d8c1300724ec89d8a06582d3df5b15e76d6c94c02fb2c51d4f"
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         226,
+         312
+        ]
+       }
+      ],
+      "hash": "3a2a847bab68d8e0741d1b04e290ba0fe922c484987fde60e633d808b105c281"
+     },
+     {
+      "name": "<send_user_message_tool>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         313,
+         318
+        ]
+       }
+      ],
+      "hash": "f3cf8bce03e37953cb1e05340843bde60f48f9f858b8731de5a58c8d38b23448"
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         319,
+         345
+        ]
+       }
+      ],
+      "hash": "a472d35bc91290bb0d5e44d99ee22468a5f5195fd5b583c40b9d3b4beb6b24d8"
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-code-remote",
+     "sections": [
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          346,
+          349
+         ]
+        }
+       ],
+       "hash": "eff2d5f59e7d3073026469fc5e7c9a254185e94373960d890b9a57dc0c3a67a6"
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": []
+   },
+   "user_instructions": {
+    "sections": []
+   }
+  },
+  {
+   "id": "haiku-4.5@2026-10-05",
+   "agent": "Claude",
+   "model": "Haiku",
+   "version": "4.5",
+   "date": "2026-10-05",
+   "note": "",
+   "taken": "5 Oct 2026, 17:59 (UTC-4), from the launch record",
+   "context": "Claude Code remote session launched with --model claude-haiku-4-5-20251001, uploaded from a separate session (cse_014Vcvh…). Its <user_memory> block is the same file content as the 5 Oct Opus one.",
+   "format": "text",
+   "files": {
+    "system": "claude/haiku/4.5/2026-10-05.system.txt",
+    "append": "claude/haiku/4.5/2026-10-05.append.txt"
+   },
+   "sha256": {
+    "system": "28b9140ba1e5fe36badb2c506129ca8e685f02db692f8d6789b456dbfaf7280d",
+    "append": "8a7b5b3361ec8f97268ae399df8ea756ef35f0f2dffde68f20da065971fe93a3"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1,
+         3
+        ]
+       }
+      ],
+      "hash": "c43ce1799faca3f3614e1b181f7a5c6a743a9cab62acd6dc81be6adc64da4a1a"
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         4,
+         40
+        ]
+       }
+      ],
+      "hash": "8f28420d4978c4590bcf0e06faecd20ce661003280f5f0473ef95f23222b5cd9"
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         41,
+         71
+        ]
+       }
+      ],
+      "hash": "395718ac8670129a19f5f89599fc195438300434441e17e377081b66b26b4c88"
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         72,
+         77
+        ]
+       }
+      ],
+      "hash": "2e4e2ded76238b79821463adbc204f76bb71988f3af4aacde3edbf4c8559fb12"
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         78,
+         81
+        ]
+       }
+      ],
+      "hash": "845c1f54dace3da554ce6305e9bbfaee3e69d8d72bdf814b85d69a495265afd1"
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         82,
+         155
+        ]
+       }
+      ],
+      "hash": "3457f2c837f91133677a8b788c3242da08cfe417d0a76ef05bab37a891a63da4"
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         156,
+         190
+        ]
+       }
+      ],
+      "hash": "7c7139b92d2bcfe51d3b6f234db3ef7811165af9becf455ce1a32918634bde7b"
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         191,
+         195
+        ]
+       }
+      ],
+      "hash": "7880240575ca3d579f01bf7e40398af177528c2d1ec15e4766341e281156fd9b"
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         196,
+         209
+        ]
+       }
+      ],
+      "hash": "f5c021bde7dfdfaf9d9c95377f7d9bb2b59f62b84c79b671c538cbecde03604f"
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         210,
+         215
+        ]
+       }
+      ],
+      "hash": "537437a04711f3971608e465099a62e893d9e5d707bf90670be5e7ea06eb13b5"
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         216,
+         226
+        ]
+       }
+      ],
+      "hash": "1d2aa12be2f7fae71cbec62ef1a0069d1ed943d9e3faa5221ac61c6679cb7097"
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         227,
+         237
+        ]
+       }
+      ],
+      "hash": "f0d08dbbea90db084ce3b3fe5ed342fb42aecebcfb92d41fde43e570e439fb9e"
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         238,
+         292
+        ]
+       }
+      ],
+      "hash": "5afe41100a1b9d0471d4f2a301d03bb99376cf32e7b5e4236f5f3bfb6ea8a3f1"
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         293,
+         381
+        ]
+       }
+      ],
+      "hash": "a577e54253c28e0d1b5717979da4a359075aeb65d3635b339fdc02deef6ea36d"
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         382,
+         409
+        ]
+       }
+      ],
+      "hash": "577c7897ed47e4ea2230b1fea81bb40f779f636d5feabed465ac4cbfdabb9ea4"
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-code-remote",
+     "sections": [
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          410,
+          412
+         ]
+        },
+        {
+         "file": "append",
+         "lines": [
+          1,
+          74
+         ]
+        }
+       ],
+       "hash": "ca8609991766c634fa5c877925ddab16b954c02efdde0a68eca4d22dafb7c9d5"
+      },
+      {
+       "name": "# Model identity",
+       "ranges": [
+        {
+         "file": "append",
+         "lines": [
+          75,
+          86
+         ]
+        }
+       ],
+       "hash": "615b4bcd3b66c90e778e976f4c5f90b33f471ff3d54f75ad4ca9faac1368d1c2"
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": [
+     {
+      "name": "<user_memory>",
+      "ranges": [
+       {
+        "file": "append",
+        "lines": [
+         87,
+         504
+        ]
+       }
+      ],
+      "hash": "230a9f22c036a5c84d2501af823a0cc3e53ef444e8d1711a772aa462417c89b2"
+     }
+    ]
+   },
+   "user_instructions": {
+    "sections": []
+   }
+  },
+  {
+   "id": "spark-1.3@2026-10-21",
+   "agent": "Muse",
+   "model": "Spark",
+   "version": "1.3",
+   "date": "2026-10-21",
+   "note": "",
+   "taken": "21 Oct 2026, 09:51 EST",
+   "context": "Copy of ~/workspace/system/system_prompt.md.",
+   "format": "markdown",
+   "files": {
+    "system": "muse/spark/1.3/2026-10-21.system.txt"
+   },
+   "sha256": {
+    "system": "6fff6a4de73d3b25a5aa923665d32ae6a0ba5a0f8ba67a1cb27c1c85448f5232"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "## Who You Are",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1,
+         118
+        ]
+       }
+      ],
+      "hash": "5981fd3fffe4fd878ce60ac97d056e48f8e193185e6311a6e09a98e3bc23cdd5"
+     },
+     {
+      "name": "## Personalization",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         119,
+         150
+        ]
+       }
+      ],
+      "hash": "d8ad15ac34e3e4e18f1b0ad7558c9aaf80a4974c791840e25e08eca1667ef575"
+     },
+     {
+      "name": "## Contextual Awareness",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         151,
+         174
+        ]
+       }
+      ],
+      "hash": "9bb590c232be359b3eba2a020406ee32235a9943acbb89350ec3cc47815dea0c"
+     },
+     {
+      "name": "## Managing Your Conversation Context",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         175,
+         192
+        ]
+       }
+      ],
+      "hash": "aeff6b8df65c3a2a23bf34137930166d6b0de718303b862075bc4622f326375b"
+     },
+     {
+      "name": "## Writing Style",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         193,
+         245
+        ]
+       }
+      ],
+      "hash": "104196c5905e787ff6213ae42607349808ef9efddc22b38c86b8bd244cc7d17f"
+     },
+     {
+      "name": "## Your Environment",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         246,
+         262
+        ]
+       }
+      ],
+      "hash": "0aea78a4e04721b40d361994a04a61757609f63dc5b74b738f699e59a97c4bd4"
+     },
+     {
+      "name": "## Tools",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         263,
+         284
+        ]
+       }
+      ],
+      "hash": "d416468ca3aeb3a3a5c2389476b9428598132f13348ced6a2c71ababa2d93f12"
+     },
+     {
+      "name": "## Subagents",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         285,
+         302
+        ]
+       }
+      ],
+      "hash": "1e5fe0b868a99a40ffc657091ca95f4ba0ca4e2df29eb522e532c5824183a13b"
+     },
+     {
+      "name": "## Scheduled and Recurring Work",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         303,
+         328
+        ]
+       }
+      ],
+      "hash": "cb18067eca305f7ca3c4a78e092dc8ab39a2278e00c849a0a7fb6b0f28858f1f"
+     },
+     {
+      "name": "## Side Chats",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         329,
+         393
+        ]
+       }
+      ],
+      "hash": "afc7dfe401ca61374dd3b14e4f201d39176eb6f1a609d898f914ee48f54009ef"
+     },
+     {
+      "name": "## Runtime Files",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         394,
+         403
+        ]
+       }
+      ],
+      "hash": "789842b019604b24a02f22dd4a1cf99dd6fd2015b98b96079742b3211a92c761"
+     },
+     {
+      "name": "## Filesystem",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         404,
+         461
+        ]
+       }
+      ],
+      "hash": "1eaf89c2272ce4f27bc3ffe0d49c8ee482903372b994dfcad54f728a26afe3a4"
+     },
+     {
+      "name": "## Security",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         462,
+         486
+        ]
+       }
+      ],
+      "hash": "487184ba4cb69bed6b4f8a330c51c5e493302b33714b6b7f7816308409c58baa"
+     },
+     {
+      "name": "## Safety",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         487,
+         516
+        ]
+       }
+      ],
+      "hash": "f8ee358f10bd18586794e816cf3c75047dc2469d8c969cba12d00b9801449d03"
+     }
+    ]
+   },
+   "harness_instructions": [],
+   "memory_instructions": {
+    "sections": []
+   },
+   "user_instructions": {
+    "sections": []
+   }
+  }
+ ],
+ "references": [
+  {
+   "agent": "Claude",
+   "name": "Claude Code",
+   "file": "claude/claude-code/full-system-prompt-reconstructed.txt",
+   "format": "markdown",
+   "taken": "Merged 13 Oct 2026, added 28 Oct 2026",
+   "context": "Full prompt of a project-thread session, merged by that session: base prompt and tool definitions transcribed, append file copied exactly.",
+   "sha256": "113ffe908da7dc5823a02142ba21664681a45d8b5b4f340679333e155847157e"
+  },
+  {
+   "agent": "Claude",
+   "name": "Claude Code",
+   "file": "claude/claude-code/base-system-prompt-reconstructed.txt",
+   "format": "markdown",
+   "taken": "Added 28 Oct 2026",
+   "context": "Base prompt reconstructed from the Coordinator passing its prompt to a Thread Claude.",
+   "sha256": "a8def15af54bf6333ed7d1aebb0bcef14043cad84a7856c5b5fbebe68c4aef02"
+  },
+  {
+   "agent": "Claude",
+   "name": "Claude Code",
+   "file": "claude/claude-code/thread-session-append.txt",
+   "format": "text",
+   "taken": "Added 28 Oct 2026",
+   "context": "Append file of a project-thread session.",
+   "sha256": "a94d26d6d1301aae57a4f352ed1bae5360f4780cdbf003839dace26a141b0cb2"
+  },
+  {
+   "agent": "Claude",
+   "name": "Claude Code",
+   "file": "claude/claude-code/launch-command.redacted.txt",
+   "format": "text",
+   "taken": "Added 21 Oct 2026",
+   "context": "The command line that launched a Claude Code session, with tool lists redacted.",
+   "sha256": "ced8e7d78fbd183c6dbbde32aff489d5f7799bb45b7bc0c7058def72d4bc38ba"
+  }
+ ]
+}
