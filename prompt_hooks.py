@@ -173,7 +173,7 @@ def _render_snapshot(e, config, page_dir):
         meta.append(f"- **Taken:** {_esc(e['taken'])}")
     if e.get("context"):
         meta.append(f"- **Context:** {_esc(e['context'])}")
-    harnesses = [h["name"] for h in e.get("harness_instructions", [])]
+    harnesses = [pm.harness_label(h["name"]) for h in e.get("harness_instructions", [])]
     if harnesses:
         meta.append("- **Harness:** " + ", ".join(harnesses))
     meta += [_file_line(config, role, rel, page_dir) for role, rel in e["files"].items()]

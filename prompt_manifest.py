@@ -10,9 +10,11 @@ the section sits at other line numbers or in another file.
 """
 
 import collections
+import datetime
 import hashlib
 import json
 import os
+import re
 
 PROMPTS_DIR = os.path.join("assets", "prompts")
 MANIFEST = "prompts.json"
@@ -31,7 +33,7 @@ def groups(entry):
     """[(group label, harness name or None, sections)] in display order."""
     out = [("Model", None, entry["model_instructions"]["sections"])]
     for h in entry.get("harness_instructions", []):
-        out.append((f"Harness · {h['name']}", h["name"], h["sections"]))
+        out.append((f"Harness · {harness_label(h['name'])}", h["name"], h["sections"]))
     out.append(("Memory", None, entry.get("memory_instructions", {}).get("sections", [])))
     out.append(("User", None, entry.get("user_instructions", {}).get("sections", [])))
     return out
@@ -64,7 +66,7 @@ def section_hash(lines, sec):
 
 def problems(docs_dir, data):
     """Every problem found, as readable strings. An empty list means all is well."""
-    out = []
+    out = naming_problems(data)
     for e in data.get("snapshots", []):
         sid = e.get("id", "?")
         files = e.get("files", {})
@@ -137,3 +139,127 @@ def spans(nums):
     if start is not None:
         out.append(f"{start}-{prev}")
     return ", ".join(out)
+
+
+# ---------- names: agents, harnesses, dates ----------
+
+AGENTS = ["Claude", "Muse", "ChatGPT"]
+
+# Canonical harness ids. Each: (display label, what it is, extra spellings).
+# Case, dots, spaces and underscores never matter: "Claude.Ai", "claude ai"
+# and "claude_ai" all become "claude-ai" before the lookup.
+HARNESSES = {
+    "claude-ai": ("Claude.ai", "Parts of Claude's chat app (claude.ai) that chats and Projects share", []),
+    "claude-ai-chat": ("Claude.ai chat", "A claude.ai conversation outside any Project",
+                       ["claude.ai no project", "claude.ai noproject", "claude.ai chat no project"]),
+    "claude-ai-project": ("Claude.ai Project", "A conversation inside a claude.ai Project",
+                          ["claude.ai projects", "claude.ai project chat"]),
+    "claude-code": ("Claude Code", "Claude Code on your own machine: terminal, IDE or desktop app",
+                    ["claude code cli", "claude code local"]),
+    "claude-code-remote": ("Claude Code on the web", "Claude Code sessions in Anthropic's cloud containers",
+                           ["claude code on the web", "claude code web", "ccr"]),
+    "claude-duet": ("Claude Duet", "Chats, threads and scheduled runs in the Claude Duet app", ["duet"]),
+    "cowork": ("Cowork", "Cowork tasks", ["claude cowork"]),
+    "claude-in-chrome": ("Claude in Chrome", "The Claude in Chrome browser extension", ["claude for chrome"]),
+    "claude-agent-sdk": ("Claude Agent SDK", "An app built on the Claude Agent SDK", ["agent sdk"]),
+    "muse-app": ("Muse", "Meta's Muse apps and web", ["muse", "muse.ai", "meta muse"]),
+    "chatgpt-app": ("ChatGPT", "OpenAI's ChatGPT apps and web", ["chatgpt", "chatgpt.com"]),
+    "codex": ("Codex", "OpenAI's Codex coding agent", ["openai codex"]),
+}
+
+
+def _key(s):
+    return "-".join(re.findall(r"[a-z0-9]+", s.lower()))
+
+
+HARNESS_ALIASES = {}
+for _id, (_label, _what, _extra) in HARNESSES.items():
+    for _s in [_id, _label] + _extra:
+        HARNESS_ALIASES[_key(_s)] = _id
+
+
+def harness_id(name):
+    """Canonical id for any spelling of a known harness, or None."""
+    return HARNESS_ALIASES.get(_key(name))
+
+
+def harness_label(name):
+    return HARNESSES.get(name, (name,))[0]
+
+
+DATE_FORMATS = ["%Y-%m-%d", "%Y/%m/%d", "%d %b %Y", "%d %B %Y", "%b %d %Y", "%B %d %Y"]
+
+
+def iso_date(s):
+    """ISO date (YYYY-MM-DD) for any accepted spelling, or None."""
+    t = re.sub(r"[,.]", " ", s.strip())
+    t = re.sub(r"\b(\d{1,2})(st|nd|rd|th)\b", r"\1", t)
+    t = re.sub(r"\bSept\b", "Sep", " ".join(t.split()), flags=re.I)
+    for fmt in DATE_FORMATS:
+        try:
+            return datetime.datetime.strptime(t, fmt).date().isoformat()
+        except ValueError:
+            pass
+    return None
+
+
+def normalize(data):
+    """Rewrite agent, model, date and harness spellings to canonical form.
+
+    Returns readable notes of what changed. Anything it can't resolve is left
+    as it was, for the schema and problems() to report.
+    """
+    notes = []
+    agents = {a.lower(): a for a in AGENTS}
+
+    def fix(obj, field, value, where):
+        if value is not None and value != obj.get(field):
+            notes.append(f"{where}: {field} {obj.get(field)!r} -> {value!r}")
+            obj[field] = value
+
+    for e in data.get("snapshots", []) + data.get("references", []):
+        where = e.get("id") or e.get("file", "?")
+        fix(e, "agent", agents.get(str(e.get("agent", "")).strip().lower()), where)
+        if "model" in e:
+            m = str(e["model"]).strip()
+            agent = e.get("agent", "")
+            if agent and m.lower().startswith(agent.lower()) and len(m) > len(agent):
+                m = m[len(agent):].lstrip(" -_")  # "Muse Spark" / "Muse-Spark" -> "Spark"
+            if m == m.lower():
+                m = m.capitalize()
+            fix(e, "model", m, where)
+        if "date" in e:
+            fix(e, "date", iso_date(str(e["date"])), where)
+        for h in e.get("harness_instructions", []):
+            fix(h, "name", harness_id(str(h.get("name", ""))), where)
+    for e in data.get("snapshots", []):
+        if not e.get("id") and e.get("model") and e.get("date"):
+            v = f"-{e['version']}" if e.get("version") else ""
+            fix(e, "id", f"{_key(e['model'])}{v}@{e['date']}", "new snapshot")
+    return notes
+
+
+def naming_problems(data):
+    out = []
+    ids = [e.get("id") for e in data.get("snapshots", [])]
+    for d in sorted({i for i in ids if ids.count(i) > 1}):
+        out.append(f"{d}: id used by more than one snapshot; add a short suffix to one, e.g. -project")
+    for e in data.get("snapshots", []) + data.get("references", []):
+        where = e.get("id") or e.get("file", "?")
+        if e.get("agent") not in AGENTS:
+            out.append(f"{where}: unknown agent {e.get('agent')!r}; known: {', '.join(AGENTS)}")
+        m, a = str(e.get("model", "")), str(e.get("agent", ""))
+        if a and a.lower() in m.lower():
+            out.append(f"{where}: model {m!r} repeats the agent name; write the family alone, e.g. 'Spark'")
+        if e.get("id") and e.get("date") and not e["id"].endswith("@" + e["date"]):
+            out.append(f"{where}: id does not end with @{e['date']}")
+        for h in e.get("harness_instructions", []):
+            if h.get("name") not in HARNESSES:
+                out.append(f"{where}: unknown harness {h.get('name')!r}; known: {', '.join(HARNESSES)}")
+    return out
+
+
+def save(docs_dir, data):
+    with open(os.path.join(docs_dir, PROMPTS_DIR, MANIFEST), "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+        f.write("\n")
