@@ -4,10 +4,11 @@
 Source: [Meta](https://dev.meta.ai/resources/blog/build-with-muse-spark-open)
 
 ### Product Description
-??? note “muse.md *Last Mirrored on 31 October 2026*”
-  {%
-  include-markdown "./changelogs/muse-2026-10-31.md" heading-offset=1
-  %}
+??? note "muse.md *Last Mirrored on 31 October 2026*"
+
+    {%
+      include-markdown "./changelogs/muse-2026-10-31.md" heading-offset=1
+    %}
 
 ### Data Handling
 
@@ -18,19 +19,21 @@ Update: As per 2026 Dec 22 if you have the interests connector enabled, it will 
 However it does keep "sensitive info" out of your interests file and "Advertisers have no targeting options based on Muse chats"
 
 see changelog here
-??? note “data-handling.md Changelog *23 December 2026*”
-{%
-  include-markdown "./changelogs/data-handling-2026-12-23.md" heading-offset=1
-%}
+??? note "data-handling.md Changelog *23 December 2026*"
+
+    {%
+      include-markdown "./changelogs/data-handling-2026-12-23.md" heading-offset=1
+    %}
 
 The following is Meta’s claims regarding data handling. Currently, none of our observations disprove that Meta does not collect data if opting out of sharing your data for training purposes. *Note: regardless of the validity of this claim, it will still collect information for safety and telemetry.*
 
 From what we can tell, how any data leaves the agent’s computer is likely through the `SCUBA.sock`. SCUBA is Meta’s data collection pipeline architecture. This is one of the few things shipped with the Muse that neither it nor I can touch. The other is `muse.db`. You can ask your agent to query it for logs. The only tables it can’t access are marked in the database’s SCHEMA.md file.
 
-??? note “data-handling.md *Last Mirrored on 31 October 2026*”
-  {%
-  include-markdown "./changelogs/data-handling-2026-10-31.md" heading-offset=1
-  %}
+??? note "data-handling.md *Last Mirrored on 31 October 2026*"
+
+    {%
+      include-markdown "./changelogs/data-handling-2026-10-31.md" heading-offset=1
+    %}
 
 API Documentation: [Meta Model API](https://dev.meta.ai/docs/overview)
 
