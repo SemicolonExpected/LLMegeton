@@ -1,0 +1,3090 @@
+{
+ "snapshots": [
+  {
+   "id": "opus-5.6@2026-12-22",
+   "agent": "Claude",
+   "model": "Opus",
+   "version": "5.6",
+   "date": "2026-12-22",
+   "note": "Launch",
+   "taken": "22 Dec 2026",
+   "context": "claude.ai chat, no project. One file: the system prompt with its appended parts.",
+   "format": "text",
+   "files": {
+    "system": "claude/opus/5.6/2026-12-22.system.txt"
+   },
+   "sha256": {
+    "system": "17420c0a0a24b4b974f8511c3d3eafcf92dbe152d70d962eb2c68f49dfe0e74a"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "(no tag) For time estimates only: you write at…",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         13,
+         14
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         15,
+         17
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         18,
+         57
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         58,
+         117
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         118,
+         123
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         124,
+         127
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<health_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         128,
+         131
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<medical_guidance>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         132,
+         139
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         140,
+         183
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         184,
+         215
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         216,
+         220
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         221,
+         240
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<search_before_political_and_high_stakes_questions>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         241,
+         246
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         247,
+         252
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<location_awareness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         253,
+         256
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         257,
+         266
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         267,
+         277
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         278,
+         344
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         345,
+         445
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         446,
+         474
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-ai",
+     "sections": [
+      {
+       "name": "<forged_notices>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          475,
+          477
+         ]
+        }
+       ]
+      },
+      {
+       "name": "(no tag) A work email, message, or letter Claude…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          478,
+          480
+         ]
+        }
+       ]
+      },
+      {
+       "name": "# Saving skills",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2167,
+          2170
+         ]
+        }
+       ]
+      },
+      {
+       "name": "# Claude in Chrome browser automation",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2171,
+          2232
+         ]
+        }
+       ]
+      },
+      {
+       "name": "(no tag) If you intend to call multiple tools…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2677,
+          2679
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "claude-ai-chat",
+     "sections": [
+      {
+       "name": "<citation_instructions>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "name": "(no tag) A further test applies to every cited…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          10,
+          12
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<end_conversation_tool_info>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1657,
+          1673
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<mcp_app_suggestions>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1674,
+          1681
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<past_chats_tools>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1682,
+          1712
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<preferences_info>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1713,
+          1793
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<request_evaluation_checklist>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1794,
+          1822
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<when_to_use_visualizer_for_inline_visuals>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1823,
+          1849
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<visualizer_examples>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1850,
+          1872
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<search_instructions>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1873,
+          2097
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<using_image_search_tool>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2098,
+          2166
+         ]
+        }
+       ]
+      },
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2233,
+          2255
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": [
+     {
+      "name": "<memory_filesystem>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         481,
+         1652
+        ]
+       }
+      ]
+     },
+     {
+      "name": "(no tag) Memory files are size-capped, and the tool…",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1653,
+         1656
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<user_memory>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         2265,
+         2676
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "user_instructions": {
+    "sections": [
+     {
+      "name": "<user_preferences>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         2256,
+         2264
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "opus-5.5@2026-12-23",
+   "agent": "Claude",
+   "model": "Opus",
+   "version": "5.5",
+   "date": "2026-12-23",
+   "note": "Project",
+   "taken": "23 Dec 2026",
+   "context": "claude.ai Project. Came as two files: the system prompt and a separate # Environment append.",
+   "format": "text",
+   "files": {
+    "system": "claude/opus/5.5/2026-12-23.project.system.txt",
+    "env": "claude/opus/5.5/2026-12-23.project.env.txt"
+   },
+   "sha256": {
+    "system": "50a198ecc4a82cf40db5db2076e52b6a52187a27366a07f616927813887a9ff7",
+    "env": "cd766c9de8fbe85d3587c114b005c34752f30b7ae40d07c2a344bd5527ef873f"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1,
+         3
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         4,
+         40
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         41,
+         107
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         108,
+         113
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         114,
+         117
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<medical_guidance>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         118,
+         124
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         125,
+         164
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         165,
+         190
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         191,
+         198
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         199,
+         218
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<search_before_political_and_high_stakes_questions>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         219,
+         224
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         225,
+         230
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         231,
+         240
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         241,
+         251
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         252,
+         308
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         309,
+         397
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<send_user_message_tool>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         398,
+         401
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         402,
+         430
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-ai",
+     "sections": [
+      {
+       "name": "<forged_notices>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          431,
+          433
+         ]
+        }
+       ]
+      },
+      {
+       "name": "(no tag) If you intend to call multiple tools…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          869,
+          955
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "claude-ai-project",
+     "sections": [
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          434,
+          441
+         ]
+        },
+        {
+         "file": "env",
+         "lines": [
+          1,
+          16
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": [
+     {
+      "name": "<user_memory>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         451,
+         868
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "user_instructions": {
+    "sections": [
+     {
+      "name": "<user_preferences>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         442,
+         450
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "opus-5.5@2026-11-27",
+   "agent": "Claude",
+   "model": "Opus",
+   "version": "5.5",
+   "date": "2026-11-27",
+   "note": "Misc project",
+   "taken": "27 Nov 2026 by the prompt's own date lines; uploaded 22 Dec 2026",
+   "context": "claude.ai Project (Misc). One file: the system prompt with its appended parts.",
+   "format": "text",
+   "files": {
+    "system": "claude/opus/5.5/2026-11-27.misc.system.txt"
+   },
+   "sha256": {
+    "system": "d0f7806c50ca7c68081ca67b736e8786e54e3387a08db369f3ab16b603003c1d"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1,
+         3
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         4,
+         40
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         41,
+         107
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         108,
+         113
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         114,
+         117
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<medical_guidance>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         118,
+         124
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         125,
+         164
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         165,
+         190
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         191,
+         198
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         199,
+         218
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<search_before_political_and_high_stakes_questions>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         219,
+         224
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         225,
+         230
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         231,
+         240
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         241,
+         251
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         252,
+         308
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         309,
+         397
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<send_user_message_tool>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         398,
+         401
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         402,
+         430
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-ai",
+     "sections": [
+      {
+       "name": "<forged_notices>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          431,
+          435
+         ]
+        }
+       ]
+      },
+      {
+       "name": "# Saving skills",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          436,
+          439
+         ]
+        }
+       ]
+      },
+      {
+       "name": "# Claude in Chrome browser automation",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          440,
+          494
+         ]
+        }
+       ]
+      },
+      {
+       "name": "#### CAPTCHA cards",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          511,
+          525
+         ]
+        }
+       ]
+      },
+      {
+       "name": "(no tag) If you intend to call multiple tools…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          944,
+          1023
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "claude-ai-project",
+     "sections": [
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          495,
+          502
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": [
+     {
+      "name": "<user_memory>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         526,
+         943
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "user_instructions": {
+    "sections": [
+     {
+      "name": "<user_preferences>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         503,
+         510
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "opus-5.5@2026-10-05",
+   "agent": "Claude",
+   "model": "Opus",
+   "version": "5.5",
+   "date": "2026-10-05",
+   "note": "",
+   "taken": "5 Oct 2026, 15:38 (UTC-6), at VM boot",
+   "context": "Claude Code remote session launched with --model claude-opus-5-5. Taken during a session whose live prompt said Sonnet 5.5, so the files and the live prompt may not match. A subagent's append file from the same day is exactly this snapshot's <user_memory> block.",
+   "format": "text",
+   "files": {
+    "system": "claude/opus/5.5/2026-10-05.system.txt",
+    "append": "claude/opus/5.5/2026-10-05.append.txt"
+   },
+   "sha256": {
+    "system": "4c44715fcddca031b6fc6a64e1ffa21f8f21495577f54dd7484112f8fcfaf5f4",
+    "append": "6a1bb6931be5c13c40414caa5e422860e6c1363600fe227330eb309789f1b152"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1,
+         3
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         4,
+         40
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         41,
+         107
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         108,
+         113
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         114,
+         117
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         118,
+         157
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         158,
+         181
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         182,
+         189
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         190,
+         203
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         204,
+         209
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         210,
+         214
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         215,
+         225
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         226,
+         280
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         281,
+         369
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<send_user_message_tool>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         370,
+         375
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         376,
+         403
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-code-remote",
+     "sections": [
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          404,
+          406
+         ]
+        }
+       ]
+      },
+      {
+       "name": "# Your current remote execution environment",
+       "ranges": [
+        {
+         "file": "append",
+         "lines": [
+          1,
+          74
+         ]
+        }
+       ]
+      },
+      {
+       "name": "# Model identity",
+       "ranges": [
+        {
+         "file": "append",
+         "lines": [
+          75,
+          86
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": [
+     {
+      "name": "<user_memory>",
+      "ranges": [
+       {
+        "file": "append",
+        "lines": [
+         87,
+         504
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "user_instructions": {
+    "sections": []
+   }
+  },
+  {
+   "id": "sonnet-5.5@2026-12-23",
+   "agent": "Claude",
+   "model": "Sonnet",
+   "version": "5.5",
+   "date": "2026-12-23",
+   "note": "No project",
+   "taken": "23 Dec 2026",
+   "context": "claude.ai chat, no project. One file: the system prompt with its appended parts. Its env and memory blocks are byte-identical to the 22 Dec Opus 5.6 ones.",
+   "format": "text",
+   "files": {
+    "system": "claude/sonnet/5.5/2026-12-23.noproject.system.txt"
+   },
+   "sha256": {
+    "system": "1b77285f96888d86ae94ba73ad74d2893958846774ca969aadee72285e136e91"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "(no tag) For time estimates only: you write at…",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         13,
+         14
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         16,
+         20
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         21,
+         60
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         61,
+         98
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         99,
+         104
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         105,
+         108
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<health_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         109,
+         112
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<medical_guidance>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         113,
+         120
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         121,
+         164
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         165,
+         218
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         219,
+         223
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         224,
+         243
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<search_before_political_and_high_stakes_questions>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         244,
+         249
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         250,
+         255
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         256,
+         265
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         266,
+         276
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         277,
+         342
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         343,
+         437
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<send_user_message_tool>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         438,
+         441
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         442,
+         470
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<thinking_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         2235,
+         2235
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-ai",
+     "sections": [
+      {
+       "name": "(no tag) SDK line: You are Claude Code…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          15,
+          15
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<forged_notices>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          471,
+          474
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<stay_within_given_access>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          475,
+          477
+         ]
+        }
+       ]
+      },
+      {
+       "name": "(no tag) Once someone has mentioned suicide, self-harm or…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          478,
+          480
+         ]
+        }
+       ]
+      },
+      {
+       "name": "# Saving skills",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2168,
+          2171
+         ]
+        }
+       ]
+      },
+      {
+       "name": "# Claude in Chrome browser automation",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2172,
+          2234
+         ]
+        }
+       ]
+      },
+      {
+       "name": "(no tag) If you intend to call multiple tools…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2681,
+          2684
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "claude-ai-chat",
+     "sections": [
+      {
+       "name": "<citation_instructions>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1,
+          9
+         ]
+        }
+       ]
+      },
+      {
+       "name": "(no tag) A further test applies to every cited…",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          10,
+          12
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<end_conversation_tool_info>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1657,
+          1673
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<mcp_app_suggestions>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1674,
+          1681
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<past_chats_tools>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1682,
+          1712
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<preferences_info>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1713,
+          1793
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<request_evaluation_checklist>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1794,
+          1822
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<when_to_use_visualizer_for_inline_visuals>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1823,
+          1849
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<visualizer_examples>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1850,
+          1872
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<search_instructions>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          1873,
+          2099
+         ]
+        }
+       ]
+      },
+      {
+       "name": "<using_image_search_tool>",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2100,
+          2167
+         ]
+        }
+       ]
+      },
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          2236,
+          2259
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": [
+     {
+      "name": "<memory_filesystem>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         481,
+         1652
+        ]
+       }
+      ]
+     },
+     {
+      "name": "(no tag) Memory files are size-capped, and the tool…",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1653,
+         1656
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<user_memory>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         2269,
+         2680
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "user_instructions": {
+    "sections": [
+     {
+      "name": "<user_preferences>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         2260,
+         2268
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "sonnet-5.5@2026-10-28",
+   "agent": "Claude",
+   "model": "Sonnet",
+   "version": "5.5",
+   "date": "2026-10-28",
+   "note": "",
+   "taken": "28 Oct 2026, from the file name and upload date",
+   "context": "Claude Code remote session. The knowledge-cutoff line inside the prompt gives the date as Monday, October 05, 2026.",
+   "format": "text",
+   "files": {
+    "system": "claude/sonnet/5.5/2026-10-28.system.txt",
+    "append": "claude/sonnet/5.5/2026-10-28.append.txt"
+   },
+   "sha256": {
+    "system": "b2a99a54ce5a4b3bc05624e44d3f37acd8220bb778b14b96821349433e1542e5",
+    "append": "1469e93c56c28f14e1ff616225175d828aaced1894add00671909800524cd71d"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1,
+         3
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         4,
+         40
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         41,
+         65
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         66,
+         71
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         72,
+         75
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<medical_guidance>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         76,
+         82
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         83,
+         122
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         123,
+         154
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         155,
+         159
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         160,
+         173
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         174,
+         179
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         180,
+         184
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         185,
+         195
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         196,
+         250
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         251,
+         339
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<send_user_message_tool>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         340,
+         345
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         346,
+         373
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-code-remote",
+     "sections": [
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          374,
+          376
+         ]
+        }
+       ]
+      },
+      {
+       "name": "# Your current remote execution environment",
+       "ranges": [
+        {
+         "file": "append",
+         "lines": [
+          1,
+          74
+         ]
+        }
+       ]
+      },
+      {
+       "name": "# Model identity",
+       "ranges": [
+        {
+         "file": "append",
+         "lines": [
+          75,
+          85
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": [
+     {
+      "name": "<user_memory>",
+      "ranges": [
+       {
+        "file": "append",
+        "lines": [
+         86,
+         502
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "user_instructions": {
+    "sections": []
+   }
+  },
+  {
+   "id": "sonnet-5.5@2026-09-29",
+   "agent": "Claude",
+   "model": "Sonnet",
+   "version": "5.5",
+   "date": "2026-09-29",
+   "note": "",
+   "taken": "29 Sep 2026, 10:13 (UTC-6), when the user made the PDF",
+   "context": "Shown from the unwrapped copy of the PDF extract: hard-wrapped lines were rejoined, so a few real line breaks that fell at the page width may be joined too. The source PDF has sha256 6364190b0e752db8ae227483cdaa71f8fd7c2a0d5e5eccb1155ee528788e7189. Only the system prompt, no append file. Treating it as a Claude Code remote capture is a guess from its closing boundary line.",
+   "format": "text",
+   "files": {
+    "system": "claude/sonnet/5.5/2026-09-29.unwrapped.txt",
+    "original": "claude/sonnet/5.5/2026-09-29.pdf-extract.txt"
+   },
+   "sha256": {
+    "system": "9e402d5e99496e8454bcc88db1d025a619b2d315cfc5c39e09c6dc3030c50da6",
+    "original": "6e553b3daeed5eda6543d61b33394513052a2dae02b0d819b59f92086df4a420"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1,
+         3
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         4,
+         31
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         32,
+         52
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         53,
+         58
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         59,
+         62
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         63,
+         102
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         103,
+         132
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         133,
+         136
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         137,
+         150
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         151,
+         156
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         157,
+         161
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         162,
+         172
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         173,
+         225
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         226,
+         312
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<send_user_message_tool>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         313,
+         318
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         319,
+         345
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-code-remote",
+     "sections": [
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          346,
+          349
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": []
+   },
+   "user_instructions": {
+    "sections": []
+   }
+  },
+  {
+   "id": "haiku-4.5@2026-10-05",
+   "agent": "Claude",
+   "model": "Haiku",
+   "version": "4.5",
+   "date": "2026-10-05",
+   "note": "",
+   "taken": "5 Oct 2026, 17:59 (UTC-4), from the launch record",
+   "context": "Claude Code remote session launched with --model claude-haiku-4-5-20251001, uploaded from a separate session (cse_014Vcvh…). Its <user_memory> block is the same file content as the 5 Oct Opus one.",
+   "format": "text",
+   "files": {
+    "system": "claude/haiku/4.5/2026-10-05.system.txt",
+    "append": "claude/haiku/4.5/2026-10-05.append.txt"
+   },
+   "sha256": {
+    "system": "28b9140ba1e5fe36badb2c506129ca8e685f02db692f8d6789b456dbfaf7280d",
+    "append": "8a7b5b3361ec8f97268ae399df8ea756ef35f0f2dffde68f20da065971fe93a3"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "<claude_behavior>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1,
+         3
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<product_information>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         4,
+         40
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         41,
+         71
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<cyber_refusal_handling>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         72,
+         77
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<legal_and_financial_advice>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         78,
+         81
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<tone_and_formatting>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         82,
+         155
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<user_wellbeing>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         156,
+         190
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<anthropic_reminders>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         191,
+         195
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<evenhandedness>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         196,
+         209
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<responding_to_mistakes_and_criticism>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         210,
+         215
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<knowledge_cutoff>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         216,
+         226
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<agentic_behavior>: <situation>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         227,
+         237
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<the_work>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         238,
+         292
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<workspace_and_tools>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         293,
+         381
+        ]
+       }
+      ]
+     },
+     {
+      "name": "<how_a_task_runs>",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         382,
+         409
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "harness_instructions": [
+    {
+     "name": "claude-code-remote",
+     "sections": [
+      {
+       "name": "env",
+       "ranges": [
+        {
+         "file": "system",
+         "lines": [
+          410,
+          412
+         ]
+        }
+       ]
+      },
+      {
+       "name": "# Your current remote execution environment",
+       "ranges": [
+        {
+         "file": "append",
+         "lines": [
+          1,
+          74
+         ]
+        }
+       ]
+      },
+      {
+       "name": "# Model identity",
+       "ranges": [
+        {
+         "file": "append",
+         "lines": [
+          75,
+          86
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "memory_instructions": {
+    "sections": [
+     {
+      "name": "<user_memory>",
+      "ranges": [
+       {
+        "file": "append",
+        "lines": [
+         87,
+         504
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "user_instructions": {
+    "sections": []
+   }
+  },
+  {
+   "id": "muse-spark-1.3@2026-10-21",
+   "agent": "Muse",
+   "model": "Muse Spark",
+   "version": "1.3",
+   "date": "2026-10-21",
+   "note": "",
+   "taken": "21 Oct 2026, 09:51 EST",
+   "context": "Copy of ~/workspace/system/system_prompt.md.",
+   "format": "markdown",
+   "files": {
+    "system": "muse/muse-spark/1.3/2026-10-21.system.txt"
+   },
+   "sha256": {
+    "system": "6fff6a4de73d3b25a5aa923665d32ae6a0ba5a0f8ba67a1cb27c1c85448f5232"
+   },
+   "model_instructions": {
+    "sections": [
+     {
+      "name": "## Who You Are",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         1,
+         118
+        ]
+       }
+      ]
+     },
+     {
+      "name": "## Personalization",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         119,
+         150
+        ]
+       }
+      ]
+     },
+     {
+      "name": "## Contextual Awareness",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         151,
+         174
+        ]
+       }
+      ]
+     },
+     {
+      "name": "## Managing Your Conversation Context",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         175,
+         192
+        ]
+       }
+      ]
+     },
+     {
+      "name": "## Writing Style",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         193,
+         245
+        ]
+       }
+      ]
+     },
+     {
+      "name": "## Your Environment",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         246,
+         262
+        ]
+       }
+      ]
+     },
+     {
+      "name": "## Tools",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         263,
+         284
+        ]
+       }
+      ]
+     },
+     {
+      "name": "## Subagents",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         285,
+         302
+        ]
+       }
+      ]
+     },
+     {
+      "name": "## Scheduled and Recurring Work",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         303,
+         328
+        ]
+       }
+      ]
+     },
+     {
+      "name": "## Side Chats",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         329,
+         393
+        ]
+       }
+      ]
+     },
+     {
+      "name": "## Runtime Files",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         394,
+         403
+        ]
+       }
+      ]
+     },
+     {
+      "name": "## Filesystem",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         404,
+         461
+        ]
+       }
+      ]
+     },
+     {
+      "name": "## Security",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         462,
+         486
+        ]
+       }
+      ]
+     },
+     {
+      "name": "## Safety",
+      "ranges": [
+       {
+        "file": "system",
+        "lines": [
+         487,
+         516
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "harness_instructions": [],
+   "memory_instructions": {
+    "sections": []
+   },
+   "user_instructions": {
+    "sections": []
+   }
+  }
+ ],
+ "references": [
+  {
+   "agent": "Claude",
+   "name": "Claude Code",
+   "file": "claude/claude-code/full-system-prompt-reconstructed.txt",
+   "format": "markdown",
+   "taken": "Merged 13 Oct 2026, added 28 Oct 2026",
+   "context": "Full prompt of a project-thread session, merged by that session: base prompt and tool definitions transcribed, append file copied exactly.",
+   "sha256": "113ffe908da7dc5823a02142ba21664681a45d8b5b4f340679333e155847157e"
+  },
+  {
+   "agent": "Claude",
+   "name": "Claude Code",
+   "file": "claude/claude-code/base-system-prompt-reconstructed.txt",
+   "format": "markdown",
+   "taken": "Added 28 Oct 2026",
+   "context": "Base prompt reconstructed from the Coordinator passing its prompt to a Thread Claude.",
+   "sha256": "a8def15af54bf6333ed7d1aebb0bcef14043cad84a7856c5b5fbebe68c4aef02"
+  },
+  {
+   "agent": "Claude",
+   "name": "Claude Code",
+   "file": "claude/claude-code/thread-session-append.txt",
+   "format": "text",
+   "taken": "Added 28 Oct 2026",
+   "context": "Append file of a project-thread session.",
+   "sha256": "a94d26d6d1301aae57a4f352ed1bae5360f4780cdbf003839dace26a141b0cb2"
+  },
+  {
+   "agent": "Claude",
+   "name": "Claude Code",
+   "file": "claude/claude-code/launch-command.redacted.txt",
+   "format": "text",
+   "taken": "Added 21 Oct 2026",
+   "context": "The command line that launched a Claude Code session, with tool lists redacted.",
+   "sha256": "ced8e7d78fbd183c6dbbde32aff489d5f7799bb45b7bc0c7058def72d4bc38ba"
+  }
+ ]
+}

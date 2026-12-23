@@ -1,150 +1,114 @@
 """Build hook for the prompt pages.
 
-docs/assets/prompts/prompts.csv lists every raw prompt file, one row per
-file (agent, model, version, date, note, role, file, format, taken, context).
-Adding a snapshot means adding its files under docs/assets/prompts/ and a
-row per file to the CSV. At build time this hook fills these placeholders:
+docs/assets/prompts/prompts.json lists every snapshot. Each one names its raw
+files (with a sha256 each) and files every section of them under model
+instructions, harness instructions (one group per harness, so stacked
+harnesses such as claude.ai plus a Project stay apart), memory instructions
+or user instructions. A section points into the files by line ranges:
 
-    <!-- PROMPTS agent="Claude" -->   every snapshot of that agent, grouped by
-                                     model (##) and version (###), one closed
-                                     block per date, one closed block per
-                                     prompt section inside it
-    <!-- PROMPTS-MANIFEST -->         a list of every file in the CSV
+    {"name": "<user_memory>", "ranges": [{"file": "system", "lines": [451, 868]}]}
 
-Roles: system and append are split into sections; env is shown as its own
-block (and its text is left out of the system sections); original is linked
-only; reference is listed in the manifest only. Format text shows sections as
-code, markdown renders them. Standard library only.
+Lines are 1-based and inclusive. A section may have several ranges, in one
+file or across files, when its pieces are scattered. At build time this hook
+fills these placeholders:
+
+    <!-- PROMPTS agent="Claude" -->   that agent's snapshots, grouped by model
+                                     (##) and version (###), one closed block
+                                     per date, one closed block per section
+    <!-- PROMPTS-MANIFEST -->         every file in the manifest
+
+It warns when a file's checksum no longer matches (so line ranges may be
+off), and when a line is covered by no range or by two. Standard library only.
 """
 
-import csv
+import collections
 import datetime
 import hashlib
+import json
+import logging
 import os
 import re
 
+log = logging.getLogger("mkdocs.hooks.prompt_hooks")
+
 PROMPTS_DIR = os.path.join("assets", "prompts")
-CSV_NAME = "prompts.csv"
+MANIFEST = "prompts.json"
 AGENT_RE = re.compile(r'<!--\s*PROMPTS agent="([^"]+)"\s*-->')
 MANIFEST_RE = re.compile(r"<!--\s*PROMPTS-MANIFEST\s*-->")
-EXPAND = {"claude_behavior", "agentic_behavior"}
-ROLE_WORD = {"system": "System prompt", "append": "Append file",
-             "env": "Environment block", "original": "Original extract",
-             "reference": "Reference file"}
+ROLE_WORD = {"system": "System prompt", "append": "Append file", "env": "Environment append",
+             "original": "Original extract"}
+GAP = "⋯"  # shown between the scattered pieces of one section
+
+_cache = {}
 
 
-# ---------- splitting ----------
-
-def _find_close(lines, i, end, name):
-    close = f"</{name}>"
-    if lines[i].rstrip().endswith(close):
-        return i
-    depth = 1
-    for j in range(i + 1, end):
-        if lines[j].startswith(f"<{name}>"):
-            depth += 1
-        if lines[j].rstrip().endswith(close):
-            depth -= 1
-            if depth == 0:
-                return j
-    return None
+def _load(config):
+    if "data" not in _cache:
+        path = os.path.join(config["docs_dir"], PROMPTS_DIR, MANIFEST)
+        with open(path, encoding="utf-8") as f:
+            _cache["data"] = json.load(f)
+        _check(config, _cache["data"])
+    return _cache["data"]
 
 
-def _open_tag(lines, i, end):
-    m = re.match(r"^<([a-z][a-z0-9_]*)>", lines[i]) or re.search(r"<([a-z][a-z0-9_]*)>\s*$", lines[i])
-    if not m:
-        return None
-    j = _find_close(lines, i, end, m.group(1))
-    return None if j is None else (m.group(1), j)
+def on_config(config):
+    _cache.clear()  # reload on every build, including serve rebuilds
+    return config
 
 
-def _title_untagged(lines, a, b):
-    for k in range(a, b):
-        s = lines[k].strip()
-        if s.startswith("#"):
-            return s
-        if s:
-            words = s.split()
-            short = " ".join(words[:7])
-            if len(words) > 7 or len(short) > 60:
-                short = short[:60].rstrip() + "…"
-            return f"(no tag) {short}"
-    return "(blank)"
+def _read(config, rel, binary=False):
+    path = os.path.join(config["docs_dir"], PROMPTS_DIR, rel)
+    with open(path, "rb" if binary else "r", **({} if binary else {"encoding": "utf-8"})) as f:
+        return f.read()
 
 
-def _split_untagged(lines, a, b):
-    out, start, fence = [], a, False
-    for k in range(a, b):
-        if lines[k].startswith("```"):
-            fence = not fence
-        if not fence and lines[k].startswith("# ") and k != start:
-            out.append((start, k))
-            start = k
-    out.append((start, b))
-    return out
+def _all_sections(entry):
+    groups = [("Model", entry["model_instructions"]["sections"])]
+    for h in entry.get("harness_instructions", []):
+        groups.append((f"Harness · {h['name']}", h["sections"]))
+    groups.append(("Memory", entry.get("memory_instructions", {}).get("sections", [])))
+    groups.append(("User", entry.get("user_instructions", {}).get("sections", [])))
+    return groups
 
 
-def _parse(lines, start, end):
-    secs, i, text_start = [], start, start
+def _check(config, data):
+    for e in data["snapshots"]:
+        for role, rel in e["files"].items():
+            raw = _read(config, rel, binary=True)
+            if hashlib.sha256(raw).hexdigest() != e["sha256"].get(role):
+                log.warning("prompts.json: %s %s changed since its line ranges were set (sha256 differs)", e["id"], rel)
+        used = {}
+        for _, secs in _all_sections(e):
+            for s in secs:
+                for r in s["ranges"]:
+                    a, b = r["lines"]
+                    used.setdefault(r["file"], []).extend(range(a, b + 1))
+        for role, rel in e["files"].items():
+            if role == "original":
+                continue
+            n = len(_read(config, rel).split("\n"))
+            got = used.get(role, [])
+            missing = sorted(set(range(1, n + 1)) - set(got))
+            twice = sorted(x for x, c in collections.Counter(got).items() if c > 1)
+            if missing:
+                log.warning("prompts.json: %s %s lines not in any section: %s", e["id"], role, _spans(missing))
+            if twice:
+                log.warning("prompts.json: %s %s lines in two sections: %s", e["id"], role, _spans(twice))
 
-    def flush(upto):
-        if upto <= text_start:
-            return
-        if all(not lines[k].strip() for k in range(text_start, upto)) and secs:
-            secs[-1]["b"] = upto
-            return
-        for a, b in _split_untagged(lines, text_start, upto):
-            secs.append({"title": _title_untagged(lines, a, b), "tag": None, "a": a, "b": b})
 
-    while i < end:
-        hit = _open_tag(lines, i, end)
-        if not hit:
-            i += 1
-            continue
-        name, j = hit
-        flush(i)
-        inner = _parse(lines, i + 1, j) if name in EXPAND and j > i else []
-        if inner:
-            inner[0]["a"] = i
-            inner[0]["title"] = f"<{name}>" if inner[0]["tag"] is None else f"<{name}>: {inner[0]['title']}"
-            inner[-1]["b"] = j + 1
-            secs.extend(inner)
+def _spans(nums):
+    out, start, prev = [], None, None
+    for x in nums:
+        if start is None:
+            start = prev = x
+        elif x == prev + 1:
+            prev = x
         else:
-            secs.append({"title": f"<{name}>", "tag": name, "a": i, "b": j + 1})
-        i = j + 1
-        text_start = i
-    flush(end)
-    merged = []
-    for s in secs:
-        if merged and all(not lines[k].strip() for k in range(s["a"], s["b"])):
-            merged[-1]["b"] = s["b"]
-        else:
-            merged.append(s)
-    if merged and merged[0]["a"] > start:
-        merged[0]["a"] = start
-    return merged
-
-
-def split_text(text):
-    """[(title, body)] by top-level tag; joined in order they give the text back."""
-    lines = text.split("\n")
-    return [(s["title"], "\n".join(lines[s["a"]:s["b"]])) for s in _parse(lines, 0, len(lines))]
-
-
-def split_markdown(text):
-    """[(title, body)] at ## headings; the heading line becomes the title."""
-    out, title, buf, fence = [], None, [], False
-    for ln in text.split("\n"):
-        if ln.startswith("```"):
-            fence = not fence
-        if not fence and ln.startswith("## "):
-            if title is not None or any(x.strip() for x in buf):
-                out.append((title or "(before the first heading)", "\n".join(buf)))
-            title, buf = ln.strip(), []
-        else:
-            buf.append(ln)
-    out.append((title or "(no heading)", "\n".join(buf)))
-    return out
+            out.append(f"{start}-{prev}")
+            start = prev = x
+    if start is not None:
+        out.append(f"{start}-{prev}")
+    return ", ".join(out)
 
 
 # ---------- rendering ----------
@@ -162,104 +126,108 @@ def _indent(text, n):
     return "\n".join(pad + ln if ln.strip() else "" for ln in text.split("\n"))
 
 
+def _section_text(config, entry, sec, cache):
+    parts = []
+    for r in sec["ranges"]:
+        role = r["file"]
+        if role not in cache:
+            cache[role] = _read(config, entry["files"][role]).split("\n")
+        a, b = r["lines"]
+        parts.append("\n".join(cache[role][a - 1:b]))
+    return f"\n{GAP}\n".join(parts)
+
+
 def _block(title, body, fmt, n=4):
     head = f'{" " * n}??? info "{_esc_title(title)}"\n'
     if fmt == "markdown":
-        shifted = "\n".join("#" + ln if ln.startswith("#") else ln for ln in body.split("\n"))
+        lines = body.split("\n")
+        if lines and lines[0].startswith("## "):
+            lines = lines[1:]  # the heading is the block's title
+        shifted = "\n".join("#" + ln if ln.startswith("#") else ln for ln in lines)
         return head + "\n" + _indent(shifted.strip("\n"), n + 4) + "\n"
     runs = [len(m) for m in re.findall(r"`+", body)]
     fence = "`" * max(3, max(runs) + 1 if runs else 3)
     return head + "\n" + _indent(f"{fence}text\n{body}\n{fence}", n + 4) + "\n"
 
 
-def _label(row):
+def _label(e):
     try:
-        d = datetime.date.fromisoformat(row["date"]).strftime("%d %B %Y")
-    except ValueError:
-        d = row["date"] or "Undated"
-    return f'{d} ({row["note"]})' if row["note"] else d
+        d = datetime.date.fromisoformat(e["date"]).strftime("%d %b %Y")
+    except (ValueError, KeyError):
+        d = e.get("date") or "Undated"
+    return f'{d} ({e["note"]})' if e.get("note") else d
 
 
 def _version_key(v):
     return tuple(int(p) if p.isdigit() else 0 for p in v.split(".")) if v else (0,)
 
 
-def _rows(config):
-    path = os.path.join(config["docs_dir"], PROMPTS_DIR, CSV_NAME)
-    with open(path, encoding="utf-8", newline="") as f:
-        return [{k: (v or "").strip() for k, v in r.items()} for r in csv.DictReader(f)]
+def _link(rel, page_dir):
+    return os.path.relpath(os.path.join(PROMPTS_DIR, rel), page_dir).replace(os.sep, "/")
 
 
-def _file_line(row, config, page_dir):
-    abs_path = os.path.join(config["docs_dir"], PROMPTS_DIR, row["file"])
-    raw = open(abs_path, "rb").read()
-    link = os.path.relpath(os.path.join(PROMPTS_DIR, row["file"]), page_dir).replace(os.sep, "/")
-    name = os.path.basename(row["file"])
-    word = ROLE_WORD.get(row["role"], row["role"])
-    return f"- **{word}:** [{name}]({link}), {len(raw)} bytes, sha256 `{hashlib.sha256(raw).hexdigest()}`"
+def _file_line(config, role, rel, page_dir):
+    raw = _read(config, rel, binary=True)
+    word = ROLE_WORD.get(role, role)
+    return (f"- **{word}:** [{os.path.basename(rel)}]({_link(rel, page_dir)}), {len(raw)} bytes, "
+            f"sha256 `{hashlib.sha256(raw).hexdigest()}`")
 
 
 def render_agent(agent, config, page_dir):
-    rows = [r for r in _rows(config) if r["agent"] == agent and r["role"] != "reference"]
-    models, snaps = [], {}
-    for r in rows:
-        if r["model"] not in models:
-            models.append(r["model"])
-        snaps.setdefault((r["model"], r["version"], r["date"], r["note"]), []).append(r)
+    entries = [e for e in _load(config)["snapshots"] if e["agent"] == agent]
+    models = []
+    for e in entries:
+        if e["model"] not in models:
+            models.append(e["model"])
     out = []
     for model in models:
         out.append(f"## {model}\n")
-        versions = sorted({k[1] for k in snaps if k[0] == model}, key=_version_key, reverse=True)
-        for version in versions:
+        mine = [e for e in entries if e["model"] == model]
+        for version in sorted({e["version"] for e in mine}, key=_version_key, reverse=True):
             if version:
                 out.append(f"### {version}\n")
-            keys = sorted((k for k in snaps if k[0] == model and k[1] == version),
-                          key=lambda k: k[2], reverse=True)
-            for key in keys:
-                out.append(_render_snapshot(snaps[key], config, page_dir))
+            for e in sorted((x for x in mine if x["version"] == version), key=lambda x: x["date"], reverse=True):
+                out.append(_render_snapshot(e, config, page_dir))
     return "\n".join(out)
 
 
-def _render_snapshot(files, config, page_dir):
-    first = files[0]
+def _render_snapshot(e, config, page_dir):
     meta = []
-    if first["taken"]:
-        meta.append(f"- **Taken:** {_esc(first['taken'])}")
-    if first["context"]:
-        meta.append(f"- **Context:** {_esc(first['context'])}")
-    meta += [_file_line(r, config, page_dir) for r in files]
-    out = [f'??? info "{_esc_title(_label(first))}"\n', _indent("\n".join(meta), 4) + "\n"]
-    read = lambda r: open(os.path.join(config["docs_dir"], PROMPTS_DIR, r["file"]), encoding="utf-8").read()
-    envs = [(r, read(r)) for r in files if r["role"] == "env"]
-    for r in files:
-        if r["role"] not in ("system", "append"):
-            continue
-        text = read(r)
-        for _, env in envs:
-            e = env.rstrip("\n")
-            if e and e in text:
-                text = text.replace(e + "\n\n", "", 1) if e + "\n\n" in text else text.replace(e, "", 1)
-        secs = split_markdown(text) if r["format"] == "markdown" else split_text(text)
-        prefix = "A" if r["role"] == "append" else ""
+    if e.get("taken"):
+        meta.append(f"- **Taken:** {_esc(e['taken'])}")
+    if e.get("context"):
+        meta.append(f"- **Context:** {_esc(e['context'])}")
+    harnesses = [h["name"] for h in e.get("harness_instructions", [])]
+    if harnesses:
+        meta.append("- **Harness:** " + ", ".join(harnesses))
+    meta += [_file_line(config, role, rel, page_dir) for role, rel in e["files"].items()]
+    out = [f'??? info "{_esc_title(_label(e))}"\n', _indent("\n".join(meta), 4) + "\n"]
+    cache = {}
+    for group, secs in _all_sections(e):
         width = max(2, len(str(len(secs) - 1)))
-        for i, (title, body) in enumerate(secs):
-            out.append(_block(f"{prefix}{i:0{width}d}. {title}", body, r["format"]))
-    for r, env in envs:
-        out.append(_block("ENV. Environment block", env.rstrip("\n"), r["format"]))
+        for i, s in enumerate(secs):
+            body = _section_text(config, e, s, cache)
+            out.append(_block(f"{group} {i:0{width}d}. {s['name']}", body, e.get("format", "text")))
     return "\n".join(out)
 
 
 def render_manifest(config, page_dir):
+    data = _load(config)
     out, last = [], None
-    for r in _rows(config):
-        group = " ".join(x for x in (r["agent"], r["model"], r["version"]) if x)
+    for e in sorted(data["snapshots"], key=lambda x: (x["agent"], x["model"], x["version"])):
+        group = " ".join(x for x in (e["agent"], e["model"], e["version"]) if x)
         if group != last:
             out.append(f"\n## {group}\n")
             last = group
-        line = _file_line(r, config, page_dir)
-        when = _label(r) if r["date"] else ""
-        extra = "; ".join(x for x in (when, _esc(r["taken"]) if r["role"] == "reference" else "") if x)
-        out.append(line + (f" ({extra})" if extra else ""))
+        for role, rel in e["files"].items():
+            out.append(_file_line(config, role, rel, page_dir) + f" ({_label(e)})")
+    refs = data.get("references", [])
+    for name in dict.fromkeys(f"{r['agent']} {r['name']}" for r in refs):
+        out.append(f"\n## {name}\n")
+        for r in refs:
+            if f"{r['agent']} {r['name']}" == name:
+                line = _file_line(config, "reference", r["file"], page_dir).replace("**reference:**", "**Reference:**")
+                out.append(line + f" ({_esc(r.get('taken', ''))}). {_esc(r.get('context', ''))}")
     return "\n".join(out) + "\n"
 
 
