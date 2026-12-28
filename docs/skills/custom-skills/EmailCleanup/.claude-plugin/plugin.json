@@ -1,0 +1,9 @@
+{
+  "name": "email-cleanup",
+  "version": "0.1.0",
+  "description": "Bulk Gmail cleanup that counts by sender instead of reading every email, then trashes, labels or archives in bulk under hard guardrails: no starred, labeled, whitelisted, receipt, account or gift-card mail. Two skills: one with scripts for the Gmail API, one with instructions only.",
+  "author": {
+    "name": "SemicolonExpected"
+  },
+  "license": "CC-BY-NC-SA-4.0"
+}
