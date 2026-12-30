@@ -59,7 +59,7 @@
 
 # Unnamed Sleeping Agent
 
-<p class="watcher-plaque">Specimen: one scheduled worker, mid-shift. Its whole job is to check for unread messages. There are none. It deliberates anyway.</p>
+<p class="watcher-plaque">Specimen: messenger-unseen-watch · ephemeral background worker · wakes every 30m, checks for unseen messages, agonizes over its instructions, goes back to sleep.</p>
 
 <div class="watcher-terminal agent-terminal">
 <div class="block fence"><span class="ts">2026-10-27T20:56:55+00:00</span>
