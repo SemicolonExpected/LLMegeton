@@ -76,8 +76,8 @@ Check out @Anthropic's [Prompting Guide](https://github.com/anthropics/prompt-en
 !!! warning "DISCLAIMER"
     This does not mean that all problems are user error. 
     The training and reinforcement that happens before you interact with a bot and its ability to adapt makes a huge difference.
-    [ChatGPT's Luna](models/luna/index.md) is a great example of a severely misasigned bot.
-    It's training seems to be the shining example of Goodhart's Law. 
+    [ChatGPT's Luna](models/luna/index.md) is a great example of a severely misaligned bot.
+    Its training seems to be the shining example of Goodhart's Law. 
     The bot's training seems to have incentivized saying things with unwarranted confidence. None of this is in malice, nor does it understand deception. 
     It just knows that people rated confident responses higher regardless of whether it was accurate or true. 
     
