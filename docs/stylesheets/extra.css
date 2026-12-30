@@ -165,3 +165,50 @@
 .pd-diff .pd-add { background: rgba(46, 160, 67, .18); display: block; }
 .pd-diff .pd-del { background: rgba(248, 81, 73, .18); display: block; }
 .pd-diff .pd-ctx { display: block; opacity: .75; }
+
+/* Agent pages (Daimon, Unnamed Sleeping Agent): shared terminal box and page theme.
+   :has() scopes the page theme to pages that contain an .agent-terminal. */
+.agent-terminal {
+  font-size: 0.875em;
+  background: #0d1117;
+  color: #c9d1d9;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  padding: 1em 1.2em;
+  border-radius: 8px;
+  border: 1px solid #30363d;
+  overflow-x: auto;
+}
+
+/* dark theme: computery terminal look for the whole page, framed inside Material's slate */
+body[data-md-color-scheme="slate"] .md-typeset:has(.agent-terminal) {
+  background: #0a0a0a;
+  color: #e6e6e6;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  padding: 1.5rem clamp(1rem, 4vw, 2rem);
+  border-radius: 10px;
+  border: 1px solid #21262d;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+body[data-md-color-scheme="slate"] .md-typeset:has(.agent-terminal) h1,
+body[data-md-color-scheme="slate"] .md-typeset:has(.agent-terminal) h2 {
+  color: #3fb950;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+body[data-md-color-scheme="slate"] .md-typeset:has(.agent-terminal) a {
+  color: #79c0ff;
+}
+
+/* light theme: light version of the terminal look */
+body[data-md-color-scheme="default"] .md-typeset:has(.agent-terminal) {
+  background: #ffffff;
+  color: #24292f;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+body[data-md-color-scheme="default"] .md-typeset:has(.agent-terminal) h1,
+body[data-md-color-scheme="default"] .md-typeset:has(.agent-terminal) h2 {
+  color: #1a7f37;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+body[data-md-color-scheme="default"] .md-typeset:has(.agent-terminal) a {
+  color: #0969da;
+}
