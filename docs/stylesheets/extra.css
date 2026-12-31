@@ -47,6 +47,12 @@
   color: var(--md-primary-bg-color) !important;
 }
 
+.donate-buttons a:focus-visible,
+.md-tag:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
 /* Bug zoo tag chips */
 .md-tag {
   border-radius: 999px;
@@ -101,7 +107,7 @@
 
 /* Gemini: Google four-color bands, not a full rainbow */
 .md-tag[href*="tag:gemini"] {
-  background: linear-gradient(90deg, #4285f4 0%, #4285f4 25%, #ea4335 25%, #ea4335 50%, #fbbc05 50%, #fbbc05 75%, #34a853 75%, #34a853 100%);
+  background: linear-gradient(90deg, #4285f4 0%, #4285f4 25%, #ea4335 25%, #ea4335 50%, #e0a000 50%, #e0a000 75%, #34a853 75%, #34a853 100%);
   color: #fff !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
@@ -128,7 +134,11 @@
 }
 .md-typeset .admonition.cognitohazard,
 .md-typeset details.cognitohazard {
-  border-color: rgb(255, 255, 00);
+  border-color: #d4a017;
+}
+[data-md-color-scheme="slate"] .md-typeset .admonition.cognitohazard,
+[data-md-color-scheme="slate"] .md-typeset details.cognitohazard {
+  border-color: #facc15;
 }
 .md-typeset .cognitohazard > .admonition-title,
 .md-typeset .cognitohazard > summary {
@@ -136,9 +146,13 @@
 }
 .md-typeset .cognitohazard > .admonition-title::before,
 .md-typeset .cognitohazard > summary::before {
-  background-color: rgb(00, 00, 00);
+  background-color: #1a1a1a;
   -webkit-mask-image: var(--md-admonition-icon--cognitohazard);
           mask-image: var(--md-admonition-icon--cognitohazard);
+}
+[data-md-color-scheme="slate"] .md-typeset .cognitohazard > .admonition-title::before,
+[data-md-color-scheme="slate"] .md-typeset .cognitohazard > summary::before {
+  background-color: #facc15;
 }
 
 /* Capabilities timeline (docs/javascripts/capability-timeline.js) */
@@ -161,7 +175,57 @@
 .pd-row summary { cursor: pointer; }
 .pd-badge { display: inline-block; min-width: 6.5em; font-size: .75em; text-transform: uppercase; letter-spacing: .04em; }
 .pd-changed { color: #b26a00; } .pd-added { color: #1a7f37; } .pd-removed { color: #cf222e; } .pd-unchanged { color: var(--md-default-fg-color--light, #777); }
+[data-md-color-scheme="slate"] .pd-changed { color: #f0b429; }
+[data-md-color-scheme="slate"] .pd-added { color: #3fb950; }
+[data-md-color-scheme="slate"] .pd-removed { color: #ff7b72; }
 .pd-diff { white-space: pre-wrap; font-size: .75em; max-height: 32em; overflow: auto; }
 .pd-diff .pd-add { background: rgba(46, 160, 67, .18); display: block; }
 .pd-diff .pd-del { background: rgba(248, 81, 73, .18); display: block; }
 .pd-diff .pd-ctx { display: block; opacity: .75; }
+
+/* Agent pages (Daimon, Unnamed Sleeping Agent): shared terminal box and page theme.
+   :has() scopes the page theme to pages that contain an .agent-terminal. */
+.agent-terminal {
+  font-size: 0.875em;
+  background: #0d1117;
+  color: #c9d1d9;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  padding: 1em 1.2em;
+  border-radius: 8px;
+  border: 1px solid #30363d;
+  overflow-x: auto;
+}
+
+/* dark theme: computery terminal look for the whole page, framed inside Material's slate */
+body[data-md-color-scheme="slate"] .md-typeset:has(.agent-terminal) {
+  background: #0a0a0a;
+  color: #e6e6e6;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  padding: 1.5rem clamp(1rem, 4vw, 2rem);
+  border-radius: 10px;
+  border: 1px solid #21262d;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+body[data-md-color-scheme="slate"] .md-typeset:has(.agent-terminal) h1,
+body[data-md-color-scheme="slate"] .md-typeset:has(.agent-terminal) h2 {
+  color: #3fb950;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+body[data-md-color-scheme="slate"] .md-typeset:has(.agent-terminal) a {
+  color: #79c0ff;
+}
+
+/* light theme: light version of the terminal look */
+body[data-md-color-scheme="default"] .md-typeset:has(.agent-terminal) {
+  background: #ffffff;
+  color: #24292f;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+body[data-md-color-scheme="default"] .md-typeset:has(.agent-terminal) h1,
+body[data-md-color-scheme="default"] .md-typeset:has(.agent-terminal) h2 {
+  color: #1a7f37;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+body[data-md-color-scheme="default"] .md-typeset:has(.agent-terminal) a {
+  color: #0969da;
+}

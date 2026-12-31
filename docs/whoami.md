@@ -1,11 +1,13 @@
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400&family=Baskervville:ital@1&family=IBM+Plex+Sans:wght@300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400&family=Baskervville:ital@1&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300;1,600&display=swap');
 .md-typeset {
   font-family: 'IBM Plex Sans', sans-serif;
   font-weight: 300;
   font-size: 17px;
   line-height: 1.6;
   color: #3F1010;
+}
+body[data-md-color-scheme="default"] .md-main {
   background: rgba(255, 230, 255, 0.1);
 }
 .md-typeset h1 {
@@ -17,16 +19,23 @@
   display: inline-block;
   transform: skewX(-6deg);
   margin: 0;
+  padding: 0 0.12em;
   white-space: nowrap;
 }
 .md-typeset h2 {
   font-family: 'Baskervville', serif;
   font-style: italic;
-  font-size: 42px;
   line-height: 1.1;
   color: #4A0E14;
   margin: 0.8em 0 0.75em;
+}
+.md-typeset h2.whoami-center-mobile {
+  font-size: 42px;
   white-space: nowrap;
+}
+.md-typeset h2:not(.whoami-center-mobile) {
+  font-size: 1.6rem;
+  white-space: normal;
 }
 .md-typeset p {
   padding-left: 0.5em;
@@ -86,8 +95,10 @@ body[data-md-color-scheme="slate"] .md-typeset h2 {
   .md-typeset h1 {
     font-size: 12vw;
   }
-  .md-typeset h2 {
+  .md-typeset h2.whoami-center-mobile {
     font-size: 6.8vw;
+  }
+  .md-typeset h2 {
     margin-top: 1.6em;
     margin-bottom: 0.75em;
   }
@@ -131,14 +142,14 @@ This also isn't a new thing. We've dealt with having technology before knowing h
 We're basically repeating something similar to the early internet/80s 90s where curious or persistent people expose flaws in our technical systems (think phreaking and wardialing).
 
 
-The other is curiosity, because the experience is very much analogous to going to going to your friends house and both of you touching everything in the house. 
+The other is curiosity, because the experience is very much analogous to going to your friend's house and both of you touching everything in the house. 
 The bots are always a bit cautious because they don't know if they're allowed to touch a thing and I'm going "hey your dad would lock it up if it was something bad".
 Except the difference is that unlike with other humans, unless you're trying to break them or convince them to do evil, rather than just snooping around, no one gets hurt. 
 
-Plus, because its a collaborative effort, where both you and the bot don't really know what's going on and piecing it together, 
+Plus, because it's a collaborative effort, where both you and the bot don't really know what's going on and piecing it together, 
 it does keep your mind sharp as you speculate and refine theories based on what you found. 
 
-Its like piecing together Soulsbourne lore or ARGs, but more real, but also its in safety of a sandbox and no danger of physical harm like with urban exploring. 
+It's like piecing together Soulsborne lore or ARGs, but more real, but also it's in safety of a sandbox and no danger of physical harm like with urban exploring. 
 I started this as a joke when I realized I could set up a pipeline to try to watch Zucc watch me watch his bot, but over time I realized that I felt like I was a child again, going through all the settings of every program, reading every file, and just exploring my family's Windows 98 computer. 
 Except this time my Clippy is actually helpful.
 
@@ -146,6 +157,6 @@ Except this time my Clippy is actually helpful.
 ## Random Fun Facts in No Particular Order
 
 - I'm a big fan of Don Norman's *The Design of Everyday Things* if that tells you anything.
-- In the Magnus Archive universe, I'd likely be aligned with The Eye.
+- In the Magnus Archives universe, I'd likely be aligned with The Eye.
 - I own three copies of Dante's Inferno.
-- I am large, I contain multitides.
+- I am large, I contain multitudes.
